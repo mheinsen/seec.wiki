@@ -4,11 +4,29 @@ SeeC has a number of external dependencies, namely:
 * [LLVM](http://www.llvm.org/)
 * [seec-clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/))
 * [ICU](http://site.icu-project.org/)
-* [wxWidgets](http://www.wxwidgets.org/)
+* [wxWidgets](http://www.wxwidgets.org/) As of this writing, we're building SeeC with wxWidgets 2.9.4.
+
+
+## Getting LLVM with SeeC-Clang
+
+
+## Building LLVM with SeeC-Clang
+
+When building the LLVM libraries with SeeC-Clang, we only require native compilation, so we configure the build to only enable the host target architecture. We also install to a custom location, so that the LLVM+SeeC-Clang installation doesn't interfere with existing LLVM+Clang installations:
+
+`path/to/llvm+seec-clang/configure --enable-targets=host-only --prefix=path/to/llvm+seec-clang/install`
+
+
+## Building wxWidgets
+
+If you have a wxWidgets source package (available from the [wxWidgets site](http://www.wxwidgets.org/)) that you need to build for use with SeeC, there are some configuration options that we use when building. SeeC doesn't use RTTI or exceptions, so we can disable these during the build. We also statically link against wxWidgets, so we can disable building shared libraries. We do this by running configure with the following options:
+
+`path/to/wxWidgets/configure --disable-shared --enable-no_rtti --enable-no_exceptions --prefix=path/to/wxWidgets/install`
+
 
 ## CMake
 
 SeeC uses CMake to create build files. The CMake system needs to be given the location of SeeC's required libraries, currently this is done by providing paths to the install locations of the libraries:
-`cmake -DLLVM_INSTALL=/path/to/llvm/with/seec-clang -DICU_INSTALL=/path/to/icu /path/to/seec`
+`cmake -DLLVM_INSTALL=/path/to/llvm+seec-clang/install -DICU_INSTALL=/path/to/icu/install /path/to/seec`
 
 If CMake can't find wxWidgets, you can specify the location of the wx-config executable using `-DwxWidgets_CONFIG_EXECUTABLE=/path/to/wx-config`.
