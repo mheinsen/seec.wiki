@@ -16,6 +16,11 @@ When building the LLVM libraries with SeeC-Clang, we only require native compila
 
 `path/to/llvm+seec-clang/configure --enable-targets=host-only --prefix=path/to/llvm+seec-clang/install`
 
+For Mac OS X, we'll need to compile with Clang (this should be the default), and use libc++ to support C++11:
+
+`path/to/llvm+seec-clang/configure --enable-targets=host-only --prefix=path/to/llvm+seec-clang/install`
+`CXXFLAGS="-std=c++0x -stdlib=libc++" LDFLAGS="-stdlib=libc++" make`
+
 
 ## Building wxWidgets
 
