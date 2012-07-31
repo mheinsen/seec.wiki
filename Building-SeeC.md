@@ -23,6 +23,10 @@ If you have a wxWidgets source package (available from the [wxWidgets site](http
 
 `path/to/wxWidgets/configure --disable-shared --enable-no_rtti --enable-no_exceptions --prefix=path/to/wxWidgets/install`
 
+For Mac OS X, we also need to specify that we want the build to use Cocoa:
+
+`path/to/wxWidgets/configure --with-osx_cocoa --disable-shared --enable-no_rtti --enable-no_exceptions --prefix=path/to/wxWidgets/install`
+
 
 ## CMake
 
