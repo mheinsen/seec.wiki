@@ -22,6 +22,18 @@ For Mac OS X, we'll need to compile with Clang (this should be the default), and
 `CXXFLAGS="-std=c++0x -stdlib=libc++" LDFLAGS="-stdlib=libc++" make`
 
 
+## Building ICU
+
+Linux: Depending on your distribution, you should be able to get ICU development packages.
+Mac OS X: We'll need to build ICU from source. Get the source from the [ICU site](http://site.icu-project.org/download), extract it to wherever you would like to build ICU, then:
+`cd icu/source
+chmod +x runConfigureICU configure install-sh
+./runConfigureICU MacOSX
+make
+sudo make install`
+This should install ICU to `/usr/local`.
+
+
 ## Building wxWidgets
 
 If you have a wxWidgets source package (available from the [wxWidgets site](http://www.wxwidgets.org/)) that you need to build for use with SeeC, there are some configuration options that we use when building. SeeC doesn't use RTTI or exceptions, so we can disable these during the build. We also statically link against wxWidgets, so we can disable building shared libraries. We do this by running configure with the following options:
