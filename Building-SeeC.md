@@ -31,6 +31,7 @@ chmod +x runConfigureICU configure install-sh
 ./runConfigureICU MacOSX
 make
 sudo make install`
+
 This should install ICU to `/usr/local`.
 
 
