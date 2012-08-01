@@ -26,11 +26,11 @@ For Mac OS X, we'll need to compile with Clang (this should be the default), and
 
 Linux: Depending on your distribution, you should be able to get ICU development packages.
 Mac OS X: We'll need to build ICU from source. Get the source from the [ICU site](http://site.icu-project.org/download), extract it to wherever you would like to build ICU, then:
-`cd icu/source
-chmod +x runConfigureICU configure install-sh
-./runConfigureICU MacOSX
-make
-sudo make install`
+`cd icu/source`
+`chmod +x runConfigureICU configure install-sh`
+`./runConfigureICU MacOSX`
+`make`
+`sudo make install`
 
 This should install ICU to `/usr/local`.
 
