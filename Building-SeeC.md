@@ -46,9 +46,11 @@ If you have a wxWidgets source package (available from the [wxWidgets site](http
 
 `path/to/wxWidgets/configure --disable-shared --enable-no_rtti --enable-no_exceptions --prefix=path/to/wxWidgets/install`
 
-For Mac OS X, we also need to specify that we want the build to use Cocoa:
+For Mac OS X, we also need to specify that we want the build to use Cocoa, and to build using Clang in C++11 mode with libc++, which results in this nightmare (at least until XCode's Clang is updated enough that it can build SeeC with crashing):
 
-`path/to/wxWidgets/configure --with-osx_cocoa --disable-shared --enable-no_rtti --enable-no_exceptions --prefix=path/to/wxWidgets/install`
+`CC="/usr/local/bin/clang" CXX="/usr/local/bin/clang++" CXXFLAGS="-I/usr/lib/c++/v1 -std=c++0x -stdlib=libc++" OBJCXXFLAGS="-I/usr/lib/c++/v1 -std=c++0x -stdlib=libc++" LDFLAGS="-stdlib=libc++" ../../src/wxWidgets-2.9.4/configure --with-osx_cocoa --disable-shared --enable-no_rtti --enable-no_exceptions --prefix=/Users/matthew/install/wxWidgets-2.9.4`
+
+Note that, for now, building wxWidgets on OS X with `--enable-no_rtti` does not work by default, so we have a modified version.
 
 
 ## CMake
