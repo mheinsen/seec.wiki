@@ -46,11 +46,9 @@ If you have a wxWidgets source package (available from the [wxWidgets site](http
 
 `path/to/wxWidgets/configure --disable-shared --enable-no_rtti --enable-no_exceptions --prefix=path/to/wxWidgets/install`
 
-For Mac OS X, we also need to specify that we want the build to use Cocoa, and to build using Clang in C++11 mode with libc++, which results in this nightmare (at least until XCode's Clang is updated enough that it can build SeeC with crashing):
+For Mac OS X, we also need to specify that we want the build to use Cocoa, and to build using Clang in C++11 mode with libc++. Furthermore, the Cocoa implementation of wxWidgets uses RTTI (regardless of build), so we must build with RTTI enabled. For now, that results in this (at least until XCode's Clang is updated enough that it can build SeeC with crashing):
 
-`CC="/usr/local/bin/clang" CXX="/usr/local/bin/clang++" CXXFLAGS="-I/usr/lib/c++/v1 -std=c++0x -stdlib=libc++" OBJCXXFLAGS="-I/usr/lib/c++/v1 -std=c++0x -stdlib=libc++" LDFLAGS="-stdlib=libc++" ../../src/wxWidgets-2.9.4/configure --with-osx_cocoa --disable-shared --enable-no_rtti --enable-no_exceptions --prefix=/Users/matthew/install/wxWidgets-2.9.4`
-
-Note that, for now, building wxWidgets on OS X with `--enable-no_rtti` does not work by default, so we have a modified version.
+`CC="/usr/local/bin/clang" CXX="/usr/local/bin/clang++" CXXFLAGS="-I/usr/lib/c++/v1 -std=c++0x -stdlib=libc++" OBJCXXFLAGS="-I/usr/lib/c++/v1 -std=c++0x -stdlib=libc++" LDFLAGS="-stdlib=libc++" ../../src/wxWidgets-2.9.4/configure --with-osx_cocoa --disable-shared --enable-no_exceptions --prefix=/Users/matthew/install/wxWidgets-2.9.4`
 
 
 ## CMake
@@ -59,3 +57,7 @@ SeeC uses CMake to create build files. The CMake system needs to be given the lo
 `cmake -DLLVM_INSTALL=/path/to/llvm+seec-clang/install -DICU_INSTALL=/path/to/icu/install /path/to/seec`
 
 If CMake can't find wxWidgets, you can specify the location of the wx-config executable using `-DwxWidgets_CONFIG_EXECUTABLE=/path/to/wx-config`.
+
+On Mac OS X, we must build with Clang and libc++, because of the C++11 features used by SeeC. As of this writing, the version of Clang distributed with XCode features a bug that prevents it from compiling SeeC, so we must use a version built from SVN. We put our built SVN Clang into /usr/local (you may need to change your PATH so that /usr/local is preferential to /usr), and create the SeeC makefiles like so:
+
+`cmake -DCMAKE_C_COMPILER=/usr/local/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/bin/clang++ -DCMAKE_CXX_FLAGS="-I/usr/lib/c++/v1 -std=c++0x -stdlib=libc++" -DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++" -DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++" -DLLVM_INSTALL=/path/to/llvm+seec-clang/ -DICU_INSTALL=/path/to/icu -DwxWidgets_CONFIG_EXECUTABLE=/path/to/wx-config /path/to/seec/`
