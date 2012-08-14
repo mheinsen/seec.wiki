@@ -2,12 +2,12 @@ Here's the current status of our recording of calls to the C Standard Library. A
 
 ### stdlib.h
 
-* atof
-* atoi
-* atol
-* strtod
-* strtol
-* strtoul
+* ~~atof~~
+* ~~atoi~~
+* ~~atol~~
+* strtod : Must check if non-NULL endptr is valid.
+* strtol : Must check if non-NULL endptr is valid.
+* strtoul : Must check if non-NULL endptr is valid.
 * ~~calloc~~
 * ~~free~~
 * ~~malloc~~
@@ -15,7 +15,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * abort
 * atexit
 * exit
-* ~~getenv~~
+* ~~getenv~~ : May need to remove existing state.
 * ~~system~~
 * bsearch
 * qsort
@@ -48,7 +48,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~strcpy~~
 * ~~strncpy~~
 * ~~strcpsn~~
-* ~~strerror~~ (May need to remove existing state?)
+* ~~strerror~~ : May need to remove existing state.
 * ~~strlen~~
 * ~~strpbrk~~
 * ~~strrchr~~
