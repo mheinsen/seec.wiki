@@ -16,7 +16,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * atexit
 * exit
 * ~~getenv~~
-* system
+* ~~system~~
 * bsearch
 * qsort
 * abs
