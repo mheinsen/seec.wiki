@@ -4,7 +4,7 @@ SeeC has a number of external dependencies, namely:
 * [LLVM](http://www.llvm.org/)
 * [seec-clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/))
 * [ICU](http://site.icu-project.org/)
-* [wxWidgets](http://www.wxwidgets.org/) As of this writing, we're building SeeC with wxWidgets 2.9.4.
+* [wxWidgets](http://www.wxwidgets.org/) As of this writing, we're building SeeC with wxWidgets SVN, but we should stabilise after the next release.
 
 
 ## Getting LLVM with SeeC-Clang
