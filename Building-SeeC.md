@@ -32,7 +32,7 @@ Mac OS X: We'll need to build ICU from source. Get the source from the [ICU site
 
 `chmod +x runConfigureICU configure install-sh`
 
-`./runConfigureICU MacOSX`
+`./runConfigureICU MacOSX --enable-static --disable-shared`
 
 `make`
 
