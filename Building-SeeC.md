@@ -47,18 +47,16 @@ If you have a wxWidgets source package (available from the [wxWidgets site](http
 
 `path/to/wxWidgets/configure --disable-shared --enable-no_rtti --enable-no_exceptions --prefix=path/to/wxWidgets/install`
 
-For Mac OS X, we also need to specify that we want the build to use Cocoa, and to build using Clang in C++11 mode with libc++. Furthermore, the Cocoa implementation of wxWidgets uses RTTI (regardless of build), so we must build with RTTI enabled. For now, that results in this (at least until XCode's Clang is updated enough that it can build SeeC with crashing):
+For Mac OS X, we also need to specify that we want the build to use Cocoa, and to build using Clang in C++11 mode with libc++. Furthermore, the Cocoa implementation of wxWidgets uses RTTI (regardless of build), so we must build with RTTI enabled. That results in this:
 
-`CC="/usr/local/bin/clang" CXX="/usr/local/bin/clang++" CXXFLAGS="-I/usr/lib/c++/v1 -std=c++0x -stdlib=libc++" OBJCXXFLAGS="-I/usr/lib/c++/v1 -std=c++0x -stdlib=libc++" LDFLAGS="-stdlib=libc++" ../../src/wxWidgets-2.9.4/configure --with-osx_cocoa --disable-shared --enable-no_exceptions --prefix=/Users/matthew/install/wxWidgets-2.9.4`
+`CC="clang" CXX="clang++" CXXFLAGS="-std=c++11 -stdlib=libc++" OBJCXXFLAGS="-std=c++11 -stdlib=libc++" LDFLAGS="-stdlib=libc++" /path/to/wxWidgets/configure --with-osx_cocoa --disable-shared --enable-no_exceptions --with-macosx-version-min=10.7 --prefix=/path/to/install/wxWidgets`
 
 
 ## CMake
 
 SeeC uses CMake to create build files. The CMake system needs to be given the location of SeeC's required libraries, currently this is done by providing paths to the install locations of the libraries:
-`cmake -DLLVM_INSTALL=/path/to/llvm+seec-clang/install -DICU_INSTALL=/path/to/icu/install /path/to/seec`
-
-If CMake can't find wxWidgets, you can specify the location of the wx-config executable using `-DwxWidgets_CONFIG_EXECUTABLE=/path/to/wx-config`.
+`cmake -DLLVM_INSTALL=/path/to/llvm+seec-clang/install -DICU_INSTALL=/path/to/icu/install -DWX_INSTALL=/path/to/wx/install /path/to/seec`
 
 On Mac OS X, we must build with Clang and libc++, because of the C++11 features used by SeeC. Since XCode 4.4.1, the version of Clang distributed with XCode is capable of compiling SeeC. Make sure the "Command Line Tools" component is installed (in XCode's Preferences -> Downloads), and then setup the build like so:
 
-`cmake -DCMAKE_CXX_FLAGS="-std=c++11 -stdlib=libc++" -DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++" -DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++" -DLLVM_INSTALL=/path/to/llvm+seec-clang -DICU_INSTALL=/path/to/icu -DwxWidgets_CONFIG_EXECUTABLE=/path/to/wxWidgets/bin/wx-config /path/to/seec/src`
+`cmake -DCMAKE_CXX_FLAGS="-std=c++11 -stdlib=libc++" -DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++" -DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++" -DLLVM_INSTALL=/path/to/llvm+seec-clang -DICU_INSTALL=/path/to/icu -DWX_INSTALL=/path/to/wxWidgets /path/to/seec/src`
