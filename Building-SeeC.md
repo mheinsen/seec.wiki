@@ -18,9 +18,8 @@ When building the LLVM libraries with SeeC-Clang, we only require native compila
 
 For Mac OS X, we'll need to compile with Clang (this should be the default), and use libc++ to support C++11:
 
-`path/to/llvm+seec-clang/configure --enable-targets=host-only --prefix=path/to/llvm+seec-clang/install`
-
-`CXXFLAGS="-std=c++0x -stdlib=libc++" LDFLAGS="-stdlib=libc++" make`
+`path/to/llvm+seec-clang/configure --enable-targets=host-only --prefix=path/to/llvm+seec-clang/install`  
+`CXXFLAGS="-std=c++11 -stdlib=libc++" LDFLAGS="-stdlib=libc++" make`
 
 
 ## Building ICU
@@ -28,14 +27,10 @@ For Mac OS X, we'll need to compile with Clang (this should be the default), and
 Linux: Depending on your distribution, you should be able to get ICU development packages.
 Mac OS X: We'll need to build ICU from source. Get the source from the [ICU site](http://site.icu-project.org/download), extract it to wherever you would like to build ICU, then:
 
-`cd icu/source`
-
-`chmod +x runConfigureICU configure install-sh`
-
-`./runConfigureICU MacOSX --enable-static --disable-shared`
-
-`make`
-
+`cd icu/source`  
+`chmod +x runConfigureICU configure install-sh`  
+`./runConfigureICU MacOSX --enable-static --disable-shared`  
+`make`  
 `sudo make install`
 
 This should install ICU to `/usr/local`.
