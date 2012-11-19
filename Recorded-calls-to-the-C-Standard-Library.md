@@ -18,6 +18,9 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [localeconv](http://en.cppreference.com/w/c/locale/localeconv)
 
 
+## stdatomic.h
+
+
 ## stdlib.h
 
 ### Null-terminated byte strings.
