@@ -1,58 +1,83 @@
-Here's the current status of our recording of calls to the C Standard Library. All the functions that are ~~struck out~~ are recording correctly.
+Here's the current status of our recording of calls to the C Standard Library. All the functions that are ~~struck out~~ are error-checked and recorded correctly.
 
-### stdlib.h
+## stdlib.h
 
-* ~~atof~~
-* ~~atoi~~
-* ~~atol~~
-* strtod : Must check if non-NULL endptr is valid.
-* strtol : Must check if non-NULL endptr is valid.
-* strtoul : Must check if non-NULL endptr is valid.
-* ~~calloc~~
-* ~~free~~
-* ~~malloc~~
-* ~~realloc~~
-* abort
-* atexit
-* exit
-* ~~getenv~~ : May need to remove existing state.
-* ~~system~~
-* bsearch
-* qsort
-* abs
-* div
-* labs
-* ldiv
-* rand
-* srand
-* mblen
-* mbstowcs
-* mbtowc
-* wcstombs
-* wctomb
+### Null-terminated byte strings.
+* ~~[atof](http://en.cppreference.com/w/c/string/byte/atof)~~
+* ~~[atoi](http://en.cppreference.com/w/c/string/byte/atoi)~~
+* ~~[atol](http://en.cppreference.com/w/c/string/byte/atoi)~~
+* ~~[atoll](http://en.cppreference.com/w/c/string/byte/atoi)~~
+* ~~[strtol](http://en.cppreference.com/w/c/string/byte/strtol)~~
+* ~~[strtoll](http://en.cppreference.com/w/c/string/byte/strtol)~~
+* ~~[strtoul](http://en.cppreference.com/w/c/string/byte/strtoul)~~
+* ~~[strtoull](http://en.cppreference.com/w/c/string/byte/strtoul)~~
+* ~~[strtof](http://en.cppreference.com/w/c/string/byte/strtof)~~
+* ~~[strtod](http://en.cppreference.com/w/c/string/byte/strtod)~~
+* ~~[strtold](http://en.cppreference.com/w/c/string/byte/strtold)~~
+
+### Dynamic memory management.
+* ~~[calloc](http://en.cppreference.com/w/c/memory/calloc)~~
+* ~~[free](http://en.cppreference.com/w/c/memory/free)~~
+* ~~[malloc](http://en.cppreference.com/w/c/memory/malloc)~~
+* ~~[realloc](http://en.cppreference.com/w/c/memory/realloc)~~
+
+### Program termination.
+* [abort](http://en.cppreference.com/w/c/program/abort)
+* [exit](http://en.cppreference.com/w/c/program/exit)
+* [quick_exit](http://en.cppreference.com/w/c/program/quick_exit)
+* [_Exit](http://en.cppreference.com/w/c/program/_Exit)
+* [atexit](http://en.cppreference.com/w/c/program/atexit)
+* [at_quick_exit](http://en.cppreference.com/w/c/program/at_quick_exit)
+
+### Communicating with the environment.
+* ~~[system](http://en.cppreference.com/w/c/program/system)~~
+* ~~[getenv](http://en.cppreference.com/w/c/program/getenv)~~ : May need to remove existing state.
+
+### Signals.
+* [signal](http://en.cppreference.com/w/c/program/signal)
+* [raise](http://en.cppreference.com/w/c/program/raise)
+
+### Non-local jumps.
+* [setjmp](http://en.cppreference.com/w/c/program/setjmp)
+* [longjmp](http://en.cppreference.com/w/c/program/longjmp)
+
+### Pseudo-random number generation.
+* [rand](http://en.cppreference.com/w/c/numeric/random/rand)
+* [srand](http://en.cppreference.com/w/c/numeric/random/srand)
+
+### Algorithms.
+* [qsort](http://en.cppreference.com/w/c/algorithm/qsort)
+* [bsearch](http://en.cppreference.com/w/c/algorithm/bsearch)
 
 
-### string.h
+## string.h
 
-* ~~memchr~~
-* ~~memcmp~~
-* ~~memcpy~~
-* ~~memmove~~
-* ~~memset~~
-* ~~strcat~~
-* ~~strncat~~
-* ~~strchr~~
-* ~~strcmp~~
-* ~~strncmp~~
-* ~~strcoll~~
-* ~~strcpy~~
-* ~~strncpy~~
-* ~~strcpsn~~
-* ~~strerror~~ : May need to remove existing state.
-* ~~strlen~~
-* ~~strpbrk~~
-* ~~strrchr~~
-* ~~strspn~~
-* ~~strstr~~
-* strtok
-* strxfrm
+### String manipulation.
+* ~~[strcpy](http://en.cppreference.com/w/c/string/byte/strcpy)~~
+* ~~[strncpy](http://en.cppreference.com/w/c/string/byte/strncpy)~~
+* ~~[strcat](http://en.cppreference.com/w/c/string/byte/strcat)~~
+* ~~[strncat](http://en.cppreference.com/w/c/string/byte/strncat)~~
+* ~~[strxfrm](http://en.cppreference.com/w/c/string/byte/strxfrm)~~
+
+### String examination.
+* ~~[strlen](http://en.cppreference.com/w/c/string/byte/strlen)~~
+* ~~[strcmp](http://en.cppreference.com/w/c/string/byte/strcmp)~~
+* ~~[strncmp](http://en.cppreference.com/w/c/string/byte/strncmp)~~
+* ~~[strcoll](http://en.cppreference.com/w/c/string/byte/strcoll)~~
+* ~~[strchr](http://en.cppreference.com/w/c/string/byte/strchr)~~
+* ~~[strrchr](http://en.cppreference.com/w/c/string/byte/strrchr)~~
+* ~~[strspn](http://en.cppreference.com/w/c/string/byte/strspn)~~
+* ~~[strcspn](http://en.cppreference.com/w/c/string/byte/strcspn)~~
+* ~~[strpbrk](http://en.cppreference.com/w/c/string/byte/strpbrk)~~
+* ~~[strstr](http://en.cppreference.com/w/c/string/byte/strstr)~~
+* [strtok](http://en.cppreference.com/w/c/string/byte/strtok)
+
+### Character array manipulation.
+* ~~[memchr](http://en.cppreference.com/w/c/string/byte/memchr)~~
+* ~~[memcmp](http://en.cppreference.com/w/c/string/byte/memcmp)~~
+* ~~[memcpy](http://en.cppreference.com/w/c/string/byte/memcpy)~~
+* ~~[memmove](http://en.cppreference.com/w/c/string/byte/memmove)~~
+* ~~[memset](http://en.cppreference.com/w/c/string/byte/memset)~~
+
+### Miscellaneous.
+* ~~[strerror](http://en.cppreference.com/w/c/string/byte/strerror)~~ : May need to remove existing state.
