@@ -15,6 +15,13 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[strtod](http://en.cppreference.com/w/c/string/byte/strtod)~~
 * ~~[strtold](http://en.cppreference.com/w/c/string/byte/strtold)~~
 
+### Multibyte/wide character conversions.
+* [mblen](http://en.cppreference.com/w/c/string/multibyte/mblen)
+* [mbtowc](http://en.cppreference.com/w/c/string/multibyte/mbtowc)
+* [wctomb](http://en.cppreference.com/w/c/string/multibyte/wctomb)
+* [mbstowcs](http://en.cppreference.com/w/c/string/multibyte/mbstowcs)
+* [wcstombs](http://en.cppreference.com/w/c/string/multibyte/wcstombs)
+
 ### Dynamic memory management.
 * ~~[calloc](http://en.cppreference.com/w/c/memory/calloc)~~
 * ~~[free](http://en.cppreference.com/w/c/memory/free)~~
