@@ -102,3 +102,23 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [gmtime](http://en.cppreference.com/w/c/chrono/gmtime)
 * [localtime](http://en.cppreference.com/w/c/chrono/localtime)
 * [mktime](http://en.cppreference.com/w/c/chrono/mktime)
+
+
+## uchar.h
+
+### Multibyte/wide character conversions.
+* [mbrtoc16](http://en.cppreference.com/w/c/string/multibyte/mbrtoc16)
+* [c16rtomb](http://en.cppreference.com/w/c/string/multibyte/c16rtomb)
+* [mbrtoc32](http://en.cppreference.com/w/c/string/multibyte/mbrtoc32)
+* [c32rtomb](http://en.cppreference.com/w/c/string/multibyte/c32rtomb)
+
+
+## wchar.h
+
+### Multibyte/wide character conversions.
+* [mbsinit](http://en.cppreference.com/w/c/string/multibyte/mbsinit)
+* [mbrlen](http://en.cppreference.com/w/c/string/multibyte/mbrlen)
+* [mbrtowc](http://en.cppreference.com/w/c/string/multibyte/mbrtowc)
+* [wcrtomb](http://en.cppreference.com/w/c/string/multibyte/wcrtomb)
+* [mbsrtowcs](http://en.cppreference.com/w/c/string/multibyte/mbsrtowcs)
+* [wcsrtombs](http://en.cppreference.com/w/c/string/multibyte/wcsrtombs)
