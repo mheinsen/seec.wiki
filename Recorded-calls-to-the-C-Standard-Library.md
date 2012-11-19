@@ -81,3 +81,17 @@ Here's the current status of our recording of calls to the C Standard Library. A
 
 ### Miscellaneous.
 * ~~[strerror](http://en.cppreference.com/w/c/string/byte/strerror)~~ : May need to remove existing state.
+
+
+## time.h
+
+### Time manipulation.
+* [time](http://en.cppreference.com/w/c/chrono/time)
+
+### Format conversions.
+* [asctime](http://en.cppreference.com/w/c/chrono/asctime)
+* [ctime](http://en.cppreference.com/w/c/chrono/ctime)
+* [strftime](http://en.cppreference.com/w/c/chrono/strftime)
+* [gmtime](http://en.cppreference.com/w/c/chrono/gmtime)
+* [localtime](http://en.cppreference.com/w/c/chrono/localtime)
+* [mktime](http://en.cppreference.com/w/c/chrono/mktime)
