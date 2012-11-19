@@ -1,5 +1,15 @@
 Here's the current status of our recording of calls to the C Standard Library. All the functions that are ~~struck out~~ are error-checked and recorded correctly.
 
+## fenv.h
+
+### Floating point environment.
+* [fegetexceptflag](http://en.cppreference.com/w/c/numeric/fenv/feexceptflag)
+* [fesetexceptflag](http://en.cppreference.com/w/c/numeric/fenv/feexceptflag)
+* [fegetenv](http://en.cppreference.com/w/c/numeric/fenv/feenv)
+* [fesetenv](http://en.cppreference.com/w/c/numeric/fenv/feenv)
+* [feholdexcept](http://en.cppreference.com/w/c/numeric/fenv/feholdexcept)
+* [feupdateenv](http://en.cppreference.com/w/c/numeric/fenv/feupdateenv)
+
 ## stdlib.h
 
 ### Null-terminated byte strings.
