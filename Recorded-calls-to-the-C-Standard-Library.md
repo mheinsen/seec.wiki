@@ -10,6 +10,14 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [feholdexcept](http://en.cppreference.com/w/c/numeric/fenv/feholdexcept)
 * [feupdateenv](http://en.cppreference.com/w/c/numeric/fenv/feupdateenv)
 
+
+## locale.h
+
+### Localization support.
+* [setlocale](http://en.cppreference.com/w/c/locale/setlocale)
+* [localeconv](http://en.cppreference.com/w/c/locale/localeconv)
+
+
 ## stdlib.h
 
 ### Null-terminated byte strings.
