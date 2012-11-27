@@ -38,7 +38,7 @@ public:
 
 ## Make your argument class usable with ICU formatting.
 
-In UnicodeFormatter.cpp you must add an overload of formatArg() that receives a reference to a const object of your argument's class type, and returns an ICU Formattable object. For example:
+In UnicodeFormatter.cpp you must add an overload of formatArg() that receives a reference to a const object of your argument's class type, and returns an [ICU Formattable](http://www.icu-project.org/apiref/icu4c/classicu_1_1Formattable.html) object. For example:
 
 ```C++
 Formattable formatArg(ArgMyType const &A) {
