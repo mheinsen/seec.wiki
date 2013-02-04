@@ -1,0 +1,103 @@
+# ClangEPV Coverage
+
+## Decl Coverage
+
+* AccessSpecDecl
+* BlockDecl
+* ClassScopeFunctionSpecializationDecl
+* FileScopeAsmDecl
+* FriendDecl
+* FriendTemplateDecl
+* ImportDecl
+* LinkageSpecDecl
+    * NamedDecl
+    * LabelDecl
+    * NamespaceAliasDecl
+    * NamespaceDecl
+    * ObjCCompatibleAliasDecl
+    * ObjCContainerDecl
+        * ObjCCategoryDecl
+        * ObjCImplDecl
+            * ObjCCategoryImplDecl
+            * ObjCImplementationDecl
+        * ObjCInterfaceDecl
+        * ObjCProtocolDecl
+    * ObjCMethodDecl
+    * ObjCPropertyDecl
+    * TemplateDecl:
+        * RedeclarableTemplateDecl:
+            * ClassTemplateDecl
+            * FunctionTemplateDecl
+            * TypeAliasTemplateDecl
+        * TemplateTemplateParmDecl
+    * TypeDecl:
+        * TagDecl:
+            * EnumDecl
+            * RecordDecl
+        * TemplateTypeParmDecl
+        * TypedefNameDecl:
+            * TypeAliasDecl
+            * TypedefDecl
+        * UnresolvedUsingTypenameDecl
+    * UsingDecl
+    * UsingDirectiveDecl
+    * UsingShadowDecl
+    * ValueDecl:
+        * DeclaratorDecl
+        * EnumConstantDecl
+        * IndirectFieldDecl
+        * UnresolvedUsingValueDecl
+* ObjCPropertyImplDecl
+* StaticAssertDecl
+* TranslationUnitDecl
+
+## Stmt Coverage
+
+* AsmStmt
+    * GCCAsmStmt
+    * MSAsmStmt
+* AttributedStmt
+* BreakStmt
+* CompoundStmt
+* ContinueStmt
+* CXXCatchStmt
+* CXXForRangeStmt
+* CXXTryStmt
+* DeclStmt
+* DoStmt
+* Expr
+    * AbstractConditionalOperator
+    * AddrLabelExpr
+    * ArraySubscriptExpr
+    * ArrayTypeTraitExpr
+    * AsTypeExpr
+    * AtomicExpr
+    * BinaryOperator
+    * BinaryTypeTraitExpr
+    * BlockExpr
+    * CallExpr
+    * CastExpr
+    * CharacterLiteral
+    * ChooseExpr
+    * CompoundLiteralExpr
+* ForStmt
+* GotoStmt
+* ~~IfStmt~~
+* IndirectGotoStmt
+* LabelStmt
+* MSDependentExistsStmt
+* NullStmt
+* ObjCAtCatchStmt
+* ObjCAtFinallyStmt
+* ObjCAtSynchronizedStmt
+* ObjCAtThrowStmt
+* ObjCAtTryStmt
+* ObjCAutoreleasePoolStmt
+* ObjCForCollectionStmt
+* ~~ReturnStmt~~
+* SEHExceptStmt
+* SEHFinallyStmt
+* SEHTryStmt
+* SwitchCase
+* SwitchStmt
+* WhileStmt
