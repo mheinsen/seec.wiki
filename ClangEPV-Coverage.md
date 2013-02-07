@@ -72,7 +72,7 @@
     * ArrayTypeTraitExpr
     * AsTypeExpr
     * AtomicExpr
-    * BinaryOperator
+    * ~~BinaryOperator~~
     * BinaryTypeTraitExpr
     * BlockExpr
     * CallExpr
@@ -80,6 +80,7 @@
     * CharacterLiteral
     * ChooseExpr
     * CompoundLiteralExpr
+    * ~~DeclRefExpr~~
 * ForStmt
 * GotoStmt
 * ~~IfStmt~~
