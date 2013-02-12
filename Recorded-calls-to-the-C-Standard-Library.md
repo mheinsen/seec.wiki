@@ -51,7 +51,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 
 ## stdio.h
 
-### File access.
+### File access. (4/7)
 * ~~[fopen](http://en.cppreference.com/w/c/io/fopen)~~
 * [freopen](http://en.cppreference.com/w/c/io/freopen)
 * ~~[fclose](http://en.cppreference.com/w/c/io/fclose)~~
@@ -60,11 +60,11 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [setbuf](http://en.cppreference.com/w/c/io/setbuf)
 * [setvbuf](http://en.cppreference.com/w/c/io/setvbuf)
 
-### Direct input/output.
+### Direct input/output. (0/2)
 * [fread](http://en.cppreference.com/w/c/io/fread)
 * [fwrite](http://en.cppreference.com/w/c/io/fwrite)
 
-### Unformatted input/output.
+### Unformatted input/output. (3/11)
 * ~~[fgetc](http://en.cppreference.com/w/c/io/fgetc)~~
 * [getc](http://en.cppreference.com/w/c/io/fgetc)
 * ~~[fgets](http://en.cppreference.com/w/c/io/fgets)~~
@@ -77,7 +77,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[puts](http://en.cppreference.com/w/c/io/puts)~~
 * ~~[ungetc](http://en.cppreference.com/w/c/io/ungetc)~~
 
-### Formatted input/output.
+### Formatted input/output. (5/14)
 * ~~[scanf](http://en.cppreference.com/w/c/io/fscanf)~~
 * ~~[fscanf](http://en.cppreference.com/w/c/io/fscanf)~~
 * ~~[sscanf](http://en.cppreference.com/w/c/io/sscanf)~~
@@ -93,20 +93,20 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [vsprintf](http://en.cppreference.com/w/c/io/vfprintf)
 * [vsnprintf](http://en.cppreference.com/w/c/io/vsnprintf)
 
-### File positioning.
+### File positioning. (0/5)
 * [ftell](http://en.cppreference.com/w/c/io/ftell)
 * [fgetpos](http://en.cppreference.com/w/c/io/fgetpos)
 * [fseek](http://en.cppreference.com/w/c/io/fseek)
 * [fsetpos](http://en.cppreference.com/w/c/io/fsetpos)
 * [rewind](http://en.cppreference.com/w/c/io/rewind)
 
-### Error handling.
+### Error handling. (0/4)
 * [clearerr](http://en.cppreference.com/w/c/io/clearerr)
 * [feof](http://en.cppreference.com/w/c/io/feof)
 * [ferror](http://en.cppreference.com/w/c/io/ferror)
 * [perror](http://en.cppreference.com/w/c/io/perror)
 
-### Operations on files.
+### Operations on files. (1/4)
 * [remove](http://en.cppreference.com/w/c/io/remove)
 * [rename](http://en.cppreference.com/w/c/io/rename)
 * [tmpfile](http://en.cppreference.com/w/c/io/tmpfile)
@@ -115,7 +115,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 
 ## stdlib.h
 
-### Null-terminated byte strings.
+### Null-terminated byte strings. (11/11)
 * ~~[atof](http://en.cppreference.com/w/c/string/byte/atof)~~
 * ~~[atoi](http://en.cppreference.com/w/c/string/byte/atoi)~~
 * ~~[atol](http://en.cppreference.com/w/c/string/byte/atoi)~~
@@ -128,20 +128,20 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[strtod](http://en.cppreference.com/w/c/string/byte/strtod)~~
 * ~~[strtold](http://en.cppreference.com/w/c/string/byte/strtold)~~
 
-### Multibyte/wide character conversions.
+### Multibyte/wide character conversions. (0/5)
 * [mblen](http://en.cppreference.com/w/c/string/multibyte/mblen)
 * [mbtowc](http://en.cppreference.com/w/c/string/multibyte/mbtowc)
 * [wctomb](http://en.cppreference.com/w/c/string/multibyte/wctomb)
 * [mbstowcs](http://en.cppreference.com/w/c/string/multibyte/mbstowcs)
 * [wcstombs](http://en.cppreference.com/w/c/string/multibyte/wcstombs)
 
-### Dynamic memory management.
+### Dynamic memory management. (4/4)
 * ~~[calloc](http://en.cppreference.com/w/c/memory/calloc)~~
 * ~~[free](http://en.cppreference.com/w/c/memory/free)~~
 * ~~[malloc](http://en.cppreference.com/w/c/memory/malloc)~~
 * ~~[realloc](http://en.cppreference.com/w/c/memory/realloc)~~
 
-### Program termination.
+### Program termination. (0/6)
 * [abort](http://en.cppreference.com/w/c/program/abort)
 * [exit](http://en.cppreference.com/w/c/program/exit)
 * [quick_exit](http://en.cppreference.com/w/c/program/quick_exit)
@@ -149,37 +149,37 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [atexit](http://en.cppreference.com/w/c/program/atexit)
 * [at_quick_exit](http://en.cppreference.com/w/c/program/at_quick_exit)
 
-### Communicating with the environment.
+### Communicating with the environment. (2/2)
 * ~~[system](http://en.cppreference.com/w/c/program/system)~~
 * ~~[getenv](http://en.cppreference.com/w/c/program/getenv)~~ : May need to remove existing state.
 
-### Signals.
+### Signals. (0/2)
 * [signal](http://en.cppreference.com/w/c/program/signal)
 * [raise](http://en.cppreference.com/w/c/program/raise)
 
-### Non-local jumps.
+### Non-local jumps. (0/2)
 * [setjmp](http://en.cppreference.com/w/c/program/setjmp)
 * [longjmp](http://en.cppreference.com/w/c/program/longjmp)
 
-### Pseudo-random number generation.
+### Pseudo-random number generation. (0/2)
 * [rand](http://en.cppreference.com/w/c/numeric/random/rand)
 * [srand](http://en.cppreference.com/w/c/numeric/random/srand)
 
-### Algorithms.
+### Algorithms. (0/2)
 * [qsort](http://en.cppreference.com/w/c/algorithm/qsort)
 * [bsearch](http://en.cppreference.com/w/c/algorithm/bsearch)
 
 
-## string.h
+## string.h (21/22)
 
-### String manipulation.
+### String manipulation. (5/5)
 * ~~[strcpy](http://en.cppreference.com/w/c/string/byte/strcpy)~~
 * ~~[strncpy](http://en.cppreference.com/w/c/string/byte/strncpy)~~
 * ~~[strcat](http://en.cppreference.com/w/c/string/byte/strcat)~~
 * ~~[strncat](http://en.cppreference.com/w/c/string/byte/strncat)~~
 * ~~[strxfrm](http://en.cppreference.com/w/c/string/byte/strxfrm)~~
 
-### String examination.
+### String examination. (10/11)
 * ~~[strlen](http://en.cppreference.com/w/c/string/byte/strlen)~~
 * ~~[strcmp](http://en.cppreference.com/w/c/string/byte/strcmp)~~
 * ~~[strncmp](http://en.cppreference.com/w/c/string/byte/strncmp)~~
@@ -192,29 +192,29 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[strstr](http://en.cppreference.com/w/c/string/byte/strstr)~~
 * [strtok](http://en.cppreference.com/w/c/string/byte/strtok)
 
-### Character array manipulation.
+### Character array manipulation. (5/5)
 * ~~[memchr](http://en.cppreference.com/w/c/string/byte/memchr)~~
 * ~~[memcmp](http://en.cppreference.com/w/c/string/byte/memcmp)~~
 * ~~[memcpy](http://en.cppreference.com/w/c/string/byte/memcpy)~~
 * ~~[memmove](http://en.cppreference.com/w/c/string/byte/memmove)~~
 * ~~[memset](http://en.cppreference.com/w/c/string/byte/memset)~~
 
-### Miscellaneous.
+### Miscellaneous. (1/1)
 * ~~[strerror](http://en.cppreference.com/w/c/string/byte/strerror)~~ : May need to remove existing state.
 
 
-## time.h
+## time.h (7/7)
 
-### Time manipulation.
-* [time](http://en.cppreference.com/w/c/chrono/time)
+### Time manipulation (1/1)
+* ~~[time](http://en.cppreference.com/w/c/chrono/time)~~
 
-### Format conversions.
-* [asctime](http://en.cppreference.com/w/c/chrono/asctime)
-* [ctime](http://en.cppreference.com/w/c/chrono/ctime)
-* [strftime](http://en.cppreference.com/w/c/chrono/strftime)
-* [gmtime](http://en.cppreference.com/w/c/chrono/gmtime)
-* [localtime](http://en.cppreference.com/w/c/chrono/localtime)
-* [mktime](http://en.cppreference.com/w/c/chrono/mktime)
+### Format conversions (6/6)
+* ~~[asctime](http://en.cppreference.com/w/c/chrono/asctime)~~
+* ~~[ctime](http://en.cppreference.com/w/c/chrono/ctime)~~
+* ~~[strftime](http://en.cppreference.com/w/c/chrono/strftime)~~
+* ~~[gmtime](http://en.cppreference.com/w/c/chrono/gmtime)~~
+* ~~[localtime](http://en.cppreference.com/w/c/chrono/localtime)~~
+* ~~[mktime](http://en.cppreference.com/w/c/chrono/mktime)~~
 
 
 ## uchar.h
