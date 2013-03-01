@@ -55,17 +55,16 @@
 
 ### Statements
 * ~~NullStmt~~
-* CompoundStmt
+* ~~CompoundStmt~~
 * ~~LabelStmt~~
-* AttributedStmt
 * ~~IfStmt~~
 * ~~SwitchStmt~~
 * ~~WhileStmt~~
 * ~~DoStmt~~
 * ~~ForStmt~~
 * ~~GotoStmt~~
-* ContinueStmt
-* BreakStmt
+* ~~ContinueStmt~~
+* ~~BreakStmt~~
 * ~~ReturnStmt~~
 * ~~DeclStmt~~
 * ~~CaseStmt~~
@@ -78,23 +77,23 @@
 ### C++ statements are not covered.
 
 ### Expressions
-* PredefinedExpr
+* ~~PredefinedExpr~~
 * ~~DeclRefExpr~~
-* IntegerLiteral
-* FloatingLiteral
-* ImaginaryLiteral
-* StringLiteral
+* ~~IntegerLiteral~~
+* ~~FloatingLiteral~~
+* ~~ImaginaryLiteral~~
+* ~~StringLiteral~~
 * ~~CharacterLiteral~~
-* ParenExpr
-* UnaryOperator
-* OffsetOfExpr
-* UnaryExprOrTypeTraitExpr
+* ~~ParenExpr~~
+* ~~UnaryOperator~~
+* ~~OffsetOfExpr~~
+* ~~UnaryExprOrTypeTraitExpr~~
 * ~~ArraySubscriptExpr~~
 * ~~CallExpr~~
-* MemberExpr
+* ~~MemberExpr~~
 * ~~BinaryOperator~~
-* CompoundAssignmentOperator
-* ConditionalOperator
+* ~~CompoundAssignmentOperator~~
+* ~~ConditionalOperator~~
 * BinaryConditionalOperator
 * ~~ImplicitCastExpr~~
 * ~~CStyleCastExpr~~
