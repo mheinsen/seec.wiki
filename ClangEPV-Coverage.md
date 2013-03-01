@@ -53,52 +53,56 @@
 
 ## Stmt Coverage
 
-* AsmStmt
-    * GCCAsmStmt
-    * MSAsmStmt
-* AttributedStmt
-* BreakStmt
+### Statements
+* ~~NullStmt~~
 * CompoundStmt
-* ContinueStmt
-* CXXCatchStmt
-* CXXForRangeStmt
-* CXXTryStmt
-* DeclStmt
-* DoStmt
-* Expr
-    * AbstractConditionalOperator
-    * AddrLabelExpr
-    * ArraySubscriptExpr
-    * ArrayTypeTraitExpr
-    * AsTypeExpr
-    * AtomicExpr
-    * ~~BinaryOperator~~
-    * BinaryTypeTraitExpr
-    * BlockExpr
-    * CallExpr
-    * CastExpr
-    * CharacterLiteral
-    * ChooseExpr
-    * CompoundLiteralExpr
-    * ~~DeclRefExpr~~
-* ForStmt
-* GotoStmt
+* ~~LabelStmt~~
+* AttributedStmt
 * ~~IfStmt~~
-* IndirectGotoStmt
-* LabelStmt
-* MSDependentExistsStmt
-* NullStmt
-* ObjCAtCatchStmt
-* ObjCAtFinallyStmt
-* ObjCAtSynchronizedStmt
-* ObjCAtThrowStmt
-* ObjCAtTryStmt
-* ObjCAutoreleasePoolStmt
-* ObjCForCollectionStmt
+* ~~SwitchStmt~~
+* ~~WhileStmt~~
+* ~~DoStmt~~
+* ~~ForStmt~~
+* ~~GotoStmt~~
+* ContinueStmt
+* BreakStmt
 * ~~ReturnStmt~~
-* SEHExceptStmt
-* SEHFinallyStmt
-* SEHTryStmt
-* SwitchCase
-* SwitchStmt
-* WhileStmt
+* ~~DeclStmt~~
+* ~~CaseStmt~~
+* ~~DefaultStmt~~
+
+### Asm statements are not covered.
+
+### Obj-C statements are not covered.
+
+### C++ statements are not covered.
+
+### Expressions
+* PredefinedExpr
+* ~~DeclRefExpr~~
+* IntegerLiteral
+* FloatingLiteral
+* ImaginaryLiteral
+* StringLiteral
+* ~~CharacterLiteral~~
+* ParenExpr
+* UnaryOperator
+* OffsetOfExpr
+* UnaryExprOrTypeTraitExpr
+* ~~ArraySubscriptExpr~~
+* ~~CallExpr~~
+* MemberExpr
+* ~~BinaryOperator~~
+* CompoundAssignmentOperator
+* ConditionalOperator
+* BinaryConditionalOperator
+* ~~ImplicitCastExpr~~
+* ~~CStyleCastExpr~~
+* ~~CompoundLiteralExpr~~
+* InitListExpr
+* DesignatedInitExpr
+* ImplicitValueInitExpr
+* ParenListExpr
+* VAArgExpr
+* GenericSelectionExpr
+* PseudoObjectExpr
