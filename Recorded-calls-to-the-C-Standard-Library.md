@@ -93,12 +93,12 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [vsprintf](http://en.cppreference.com/w/c/io/vfprintf)
 * [vsnprintf](http://en.cppreference.com/w/c/io/vsnprintf)
 
-### File positioning. (0/5)
-* [ftell](http://en.cppreference.com/w/c/io/ftell)
-* [fgetpos](http://en.cppreference.com/w/c/io/fgetpos)
-* [fseek](http://en.cppreference.com/w/c/io/fseek)
-* [fsetpos](http://en.cppreference.com/w/c/io/fsetpos)
-* [rewind](http://en.cppreference.com/w/c/io/rewind)
+### File positioning. (5/5)
+* ~~[ftell](http://en.cppreference.com/w/c/io/ftell)~~
+* ~~[fgetpos](http://en.cppreference.com/w/c/io/fgetpos)~~
+* ~~[fseek](http://en.cppreference.com/w/c/io/fseek)~~
+* ~~[fsetpos](http://en.cppreference.com/w/c/io/fsetpos)~~
+* ~~[rewind](http://en.cppreference.com/w/c/io/rewind)~~
 
 ### Error handling. (0/4)
 * [clearerr](http://en.cppreference.com/w/c/io/clearerr)
