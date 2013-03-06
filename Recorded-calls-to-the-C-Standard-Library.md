@@ -13,14 +13,14 @@ Here's the current status of our recording of calls to the C Standard Library. A
 
 ## locale.h
 
-### Localization support.
-* [setlocale](http://en.cppreference.com/w/c/locale/setlocale)
-* [localeconv](http://en.cppreference.com/w/c/locale/localeconv)
+### Localization support (2/2).
+* ~~[setlocale](http://en.cppreference.com/w/c/locale/setlocale)~~
+* ~~[localeconv](http://en.cppreference.com/w/c/locale/localeconv)~~
 
 
 ## stdatomic.h
 
-### Atomic operations.
+### Atomic operations. (0/26)
 * [atomic_flag_test_and_set](http://en.cppreference.com/w/c/atomic/atomic_flag_test_and_set)
 * [atomic_flag_test_and_set_explicit](http://en.cppreference.com/w/c/atomic/atomic_flag_test_and_set)
 * [atomic_flag_clear](http://en.cppreference.com/w/c/atomic/atomic_flag_clear)
