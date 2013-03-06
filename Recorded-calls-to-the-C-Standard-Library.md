@@ -61,8 +61,8 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [setvbuf](http://en.cppreference.com/w/c/io/setvbuf)
 
 ### Direct input/output. (0/2)
-* [fread](http://en.cppreference.com/w/c/io/fread)
-* [fwrite](http://en.cppreference.com/w/c/io/fwrite)
+* ~~[fread](http://en.cppreference.com/w/c/io/fread)~~ : TEST
+* ~~[fwrite](http://en.cppreference.com/w/c/io/fwrite)~~ : TEST
 
 ### Unformatted input/output. (3/11)
 * ~~[fgetc](http://en.cppreference.com/w/c/io/fgetc)~~
