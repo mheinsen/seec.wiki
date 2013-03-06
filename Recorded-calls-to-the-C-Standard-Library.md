@@ -11,14 +11,14 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[feupdateenv](http://en.cppreference.com/w/c/numeric/fenv/feupdateenv)~~
 
 
-## locale.h
+## locale.h (2/2)
 
 ### Localization support (2/2).
 * ~~[setlocale](http://en.cppreference.com/w/c/locale/setlocale)~~
 * ~~[localeconv](http://en.cppreference.com/w/c/locale/localeconv)~~
 
 
-## stdatomic.h
+## stdatomic.h (0/26)
 
 ### Atomic operations. (0/26)
 * [atomic_flag_test_and_set](http://en.cppreference.com/w/c/atomic/atomic_flag_test_and_set)
