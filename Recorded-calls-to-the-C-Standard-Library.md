@@ -161,9 +161,9 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [setjmp](http://en.cppreference.com/w/c/program/setjmp)
 * [longjmp](http://en.cppreference.com/w/c/program/longjmp)
 
-### Pseudo-random number generation. (0/2)
-* [rand](http://en.cppreference.com/w/c/numeric/random/rand)
-* [srand](http://en.cppreference.com/w/c/numeric/random/srand)
+### Pseudo-random number generation. (2/2)
+* ~~[rand](http://en.cppreference.com/w/c/numeric/random/rand)~~ (no recording needed)
+* ~~[srand](http://en.cppreference.com/w/c/numeric/random/srand)~~ (no recording needed)
 
 ### Algorithms. (0/2)
 * [qsort](http://en.cppreference.com/w/c/algorithm/qsort)
