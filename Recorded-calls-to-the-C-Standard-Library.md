@@ -51,7 +51,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 
 ## stdio.h
 
-### File access. (4/7)
+### File access. (5/7)
 * ~~[fopen](http://en.cppreference.com/w/c/io/fopen)~~
 * ~~[freopen](http://en.cppreference.com/w/c/io/freopen)~~
 * ~~[fclose](http://en.cppreference.com/w/c/io/fclose)~~
@@ -60,11 +60,11 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [setbuf](http://en.cppreference.com/w/c/io/setbuf)
 * [setvbuf](http://en.cppreference.com/w/c/io/setvbuf)
 
-### Direct input/output. (0/2)
+### Direct input/output. (2/2)
 * ~~[fread](http://en.cppreference.com/w/c/io/fread)~~ : TEST
 * ~~[fwrite](http://en.cppreference.com/w/c/io/fwrite)~~ : TEST
 
-### Unformatted input/output. (3/11)
+### Unformatted input/output. (8/11)
 * ~~[fgetc](http://en.cppreference.com/w/c/io/fgetc)~~
 * [getc](http://en.cppreference.com/w/c/io/fgetc)
 * ~~[fgets](http://en.cppreference.com/w/c/io/fgets)~~
@@ -100,15 +100,15 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[fsetpos](http://en.cppreference.com/w/c/io/fsetpos)~~
 * ~~[rewind](http://en.cppreference.com/w/c/io/rewind)~~
 
-### Error handling. (0/4)
-* [clearerr](http://en.cppreference.com/w/c/io/clearerr)
-* [feof](http://en.cppreference.com/w/c/io/feof)
-* [ferror](http://en.cppreference.com/w/c/io/ferror)
-* [perror](http://en.cppreference.com/w/c/io/perror)
+### Error handling. (4/4)
+* ~~[clearerr](http://en.cppreference.com/w/c/io/clearerr)~~
+* ~~[feof](http://en.cppreference.com/w/c/io/feof)~~
+* ~~[ferror](http://en.cppreference.com/w/c/io/ferror)~~
+* ~~[perror](http://en.cppreference.com/w/c/io/perror)~~
 
-### Operations on files. (1/4)
-* [remove](http://en.cppreference.com/w/c/io/remove)
-* [rename](http://en.cppreference.com/w/c/io/rename)
+### Operations on files. (3/4)
+* ~~[remove](http://en.cppreference.com/w/c/io/remove)~~
+* ~~[rename](http://en.cppreference.com/w/c/io/rename)~~
 * [tmpfile](http://en.cppreference.com/w/c/io/tmpfile)
 * ~~[tmpnam](http://en.cppreference.com/w/c/io/tmpnam)~~
 
