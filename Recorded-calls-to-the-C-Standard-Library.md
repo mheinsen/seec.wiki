@@ -53,7 +53,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 
 ### File access. (4/7)
 * ~~[fopen](http://en.cppreference.com/w/c/io/fopen)~~
-* [freopen](http://en.cppreference.com/w/c/io/freopen)
+* ~~[freopen](http://en.cppreference.com/w/c/io/freopen)~~
 * ~~[fclose](http://en.cppreference.com/w/c/io/fclose)~~
 * ~~[fflush](http://en.cppreference.com/w/c/io/fflush)~~
 * ~~[fwide](http://en.cppreference.com/w/c/io/fwide)~~
