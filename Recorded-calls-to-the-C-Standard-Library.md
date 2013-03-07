@@ -77,21 +77,21 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[puts](http://en.cppreference.com/w/c/io/puts)~~
 * ~~[ungetc](http://en.cppreference.com/w/c/io/ungetc)~~
 
-### Formatted input/output. (5/14)
+### Formatted input/output. (6/14)
 * ~~[scanf](http://en.cppreference.com/w/c/io/fscanf)~~
 * ~~[fscanf](http://en.cppreference.com/w/c/io/fscanf)~~
 * ~~[sscanf](http://en.cppreference.com/w/c/io/sscanf)~~
-* [vscanf](http://en.cppreference.com/w/c/io/vfscanf)
-* [vfscanf](http://en.cppreference.com/w/c/io/vfscanf)
-* [vsscanf](http://en.cppreference.com/w/c/io/vsscanf)
+* [vscanf](http://en.cppreference.com/w/c/io/vfscanf) : Need va_list inspection.
+* [vfscanf](http://en.cppreference.com/w/c/io/vfscanf) : Need va_list inspection.
+* [vsscanf](http://en.cppreference.com/w/c/io/vsscanf) : Need va_list inspection.
 * ~~[printf](http://en.cppreference.com/w/c/io/fprintf)~~
 * ~~[fprintf](http://en.cppreference.com/w/c/io/fprintf)~~
-* [sprintf](http://en.cppreference.com/w/c/io/fprintf) Partial
-* [snprintf](http://en.cppreference.com/w/c/io/fprintf) Partial
-* [vprintf](http://en.cppreference.com/w/c/io/vfprintf)
-* [vfprintf](http://en.cppreference.com/w/c/io/vfprintf)
-* [vsprintf](http://en.cppreference.com/w/c/io/vfprintf)
-* [vsnprintf](http://en.cppreference.com/w/c/io/vsnprintf)
+* [sprintf](http://en.cppreference.com/w/c/io/fprintf) : Partial.
+* ~~[snprintf](http://en.cppreference.com/w/c/io/fprintf)~~
+* [vprintf](http://en.cppreference.com/w/c/io/vfprintf) : Need va_list inspection.
+* [vfprintf](http://en.cppreference.com/w/c/io/vfprintf) : Need va_list inspection.
+* [vsprintf](http://en.cppreference.com/w/c/io/vfprintf) : Need va_list inspection.
+* [vsnprintf](http://en.cppreference.com/w/c/io/vsnprintf) : Need va_list inspection.
 
 ### File positioning. (5/5)
 * ~~[ftell](http://en.cppreference.com/w/c/io/ftell)~~
@@ -190,7 +190,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[strcspn](http://en.cppreference.com/w/c/string/byte/strcspn)~~
 * ~~[strpbrk](http://en.cppreference.com/w/c/string/byte/strpbrk)~~
 * ~~[strstr](http://en.cppreference.com/w/c/string/byte/strstr)~~
-* [strtok](http://en.cppreference.com/w/c/string/byte/strtok)
+* ~~[strtok](http://en.cppreference.com/w/c/string/byte/strtok)~~
 
 ### Character array manipulation. (5/5)
 * ~~[memchr](http://en.cppreference.com/w/c/string/byte/memchr)~~
