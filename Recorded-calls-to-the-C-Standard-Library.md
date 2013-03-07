@@ -170,7 +170,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [bsearch](http://en.cppreference.com/w/c/algorithm/bsearch)
 
 
-## string.h (21/22)
+## string.h (22/22)
 
 ### String manipulation. (5/5)
 * ~~[strcpy](http://en.cppreference.com/w/c/string/byte/strcpy)~~
@@ -179,7 +179,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[strncat](http://en.cppreference.com/w/c/string/byte/strncat)~~
 * ~~[strxfrm](http://en.cppreference.com/w/c/string/byte/strxfrm)~~
 
-### String examination. (10/11)
+### String examination. (11/11)
 * ~~[strlen](http://en.cppreference.com/w/c/string/byte/strlen)~~
 * ~~[strcmp](http://en.cppreference.com/w/c/string/byte/strcmp)~~
 * ~~[strncmp](http://en.cppreference.com/w/c/string/byte/strncmp)~~
