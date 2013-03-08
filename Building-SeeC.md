@@ -14,12 +14,19 @@ SeeC has a number of external dependencies, namely:
 
 When building the LLVM libraries with SeeC-Clang, we only require native compilation, so we configure the build to only enable the host target architecture. We also install to a custom location, so that the LLVM+SeeC-Clang installation doesn't interfere with existing LLVM+Clang installations:
 
-`path/to/llvm+seec-clang/configure --enable-targets=host-only --prefix=path/to/llvm+seec-clang/install`
+`# path/to/llvm+seec-clang/configure`
+`--enable-targets=host-only`
+`--prefix=path/to/llvm+seec-clang/install`
 
 For Mac OS X, we'll need to compile with Clang (this should be the default), and use libc++ to support C++11:
 
-`path/to/llvm+seec-clang/configure --enable-targets=host-only --prefix=path/to/llvm+seec-clang/install`  
-`CXXFLAGS="-std=c++11 -stdlib=libc++" LDFLAGS="-stdlib=libc++" make`
+`$ path/to/llvm+seec-clang/configure`
+`--enable-targets=host-only`
+`--prefix=path/to/llvm+seec-clang/install`
+
+`$ CXXFLAGS="-std=c++11 -stdlib=libc++"`
+`LDFLAGS="-stdlib=libc++"`
+`make`
 
 
 ## Building ICU
@@ -38,13 +45,23 @@ This should install ICU to `/usr/local`.
 
 ## Building wxWidgets
 
-If you have a wxWidgets source package (available from the [wxWidgets site](http://www.wxwidgets.org/)) that you need to build for use with SeeC, there are some configuration options that we use when building. SeeC doesn't use RTTI or exceptions, so we can disable these during the build. We also statically link against wxWidgets, so we can disable building shared libraries. We do this by running configure with the following options:
+If you have a wxWidgets source package (available from the [wxWidgets site](http://www.wxwidgets.org/)) that you need to build for use with SeeC, we can disable building shared libraries (because we statically link to wxWidgets). We do this by running configure with the following options:
 
-`path/to/wxWidgets/configure --disable-shared --enable-no_rtti --enable-no_exceptions --prefix=path/to/wxWidgets/install`
+`$ path/to/wxWidgets/configure`
+`--disable-shared`
+`--prefix=path/to/wxWidgets/install`
 
 For Mac OS X, we also need to specify that we want the build to use Cocoa, and to build using Clang in C++11 mode with libc++. Furthermore, the Cocoa implementation of wxWidgets uses RTTI (regardless of build), so we must build with RTTI enabled. That results in this:
 
-`CC="clang" CXX="clang++" CXXFLAGS="-std=c++11 -stdlib=libc++" OBJCXXFLAGS="-std=c++11 -stdlib=libc++" LDFLAGS="-stdlib=libc++" /path/to/wxWidgets/configure --with-osx_cocoa --disable-shared --enable-no_exceptions --with-macosx-version-min=10.7 --prefix=/path/to/install/wxWidgets`
+`$ CC="clang"`
+`CXX="clang++"`
+`CXXFLAGS="-std=c++11 -stdlib=libc++"`
+`OBJCXXFLAGS="-std=c++11 -stdlib=libc++"`
+`LDFLAGS="-stdlib=libc++"`
+`/path/to/wxWidgets/configure`
+`--with-osx_cocoa`
+`--with-macosx-version-min=10.7`
+`--prefix=/path/to/install/wxWidgets`
 
 
 ## CMake
