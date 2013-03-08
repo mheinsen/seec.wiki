@@ -50,6 +50,7 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 ## CMake
 
 SeeC uses CMake to create build files. The CMake system needs to be given the location of SeeC's required libraries, currently this is done by providing paths to the install locations of the libraries:
+
 `cmake -DLLVM_INSTALL=/path/to/llvm+seec-clang/install`
 `-DICU_INSTALL=/path/to/icu/install`
 `-DWX_INSTALL=/path/to/wx/install`
