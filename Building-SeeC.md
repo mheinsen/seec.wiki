@@ -27,11 +27,11 @@ For Mac OS X, we'll need to compile with Clang (this should be the default), and
 Linux: Depending on your distribution, you should be able to get ICU development packages.
 Mac OS X: We'll need to build ICU from source. Get the source from the [ICU site](http://site.icu-project.org/download), extract it to wherever you would like to build ICU, then:
 
-`cd icu/source`  
-`chmod +x runConfigureICU configure install-sh`  
-`./runConfigureICU MacOSX --enable-static --disable-shared`  
-`make`  
-`sudo make install`
+`$ cd icu/source`  
+`$ chmod +x runConfigureICU configure install-sh`  
+`$ ./runConfigureICU MacOSX --enable-static --disable-shared`  
+`$ make`  
+`$ sudo make install`
 
 This should install ICU to `/usr/local`.
 
@@ -51,11 +51,18 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 
 SeeC uses CMake to create build files. The CMake system needs to be given the location of SeeC's required libraries, currently this is done by providing paths to the install locations of the libraries:
 
-`cmake -DLLVM_INSTALL=/path/to/llvm+seec-clang/install`
+`$ cmake -DLLVM_INSTALL=/path/to/llvm+seec-clang/install`
 `-DICU_INSTALL=/path/to/icu/install`
 `-DWX_INSTALL=/path/to/wx/install`
 `/path/to/seec`
 
 On Mac OS X, we must build with Clang and libc++, because of the C++11 features used by SeeC. Since XCode 4.4.1, the version of Clang distributed with XCode is capable of compiling SeeC. Make sure the "Command Line Tools" component is installed (in XCode's Preferences -> Downloads), and then setup the build like so:
 
-`cmake -DCMAKE_CXX_FLAGS="-std=c++11 -stdlib=libc++" -DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++" -DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++" -DLLVM_INSTALL=/path/to/llvm+seec-clang -DICU_INSTALL=/path/to/icu -DWX_INSTALL=/path/to/wxWidgets /path/to/seec/src`
+`$ cmake`
+`-DCMAKE_CXX_FLAGS="-std=c++11 -stdlib=libc++"`
+`-DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++"`
+`-DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++"`
+`-DLLVM_INSTALL=/path/to/llvm+seec-clang`
+`-DICU_INSTALL=/path/to/icu`
+`-DWX_INSTALL=/path/to/wxWidgets`
+`/path/to/seec/src`
