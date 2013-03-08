@@ -14,8 +14,7 @@ SeeC has a number of external dependencies, namely:
 
 When building the LLVM libraries with SeeC-Clang, we only require native compilation, so we configure the build to only enable the host target architecture. We also install to a custom location, so that the LLVM+SeeC-Clang installation doesn't interfere with existing LLVM+Clang installations:
 
-`# path/to/llvm+seec-clang/configure`
-`--enable-targets=host-only`
+`$ path/to/llvm+seec-clang/configure`
 `--prefix=path/to/llvm+seec-clang/install`
 
 For Mac OS X, we'll need to compile with Clang (this should be the default), and use libc++ to support C++11:
