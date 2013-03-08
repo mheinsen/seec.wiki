@@ -50,7 +50,10 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 ## CMake
 
 SeeC uses CMake to create build files. The CMake system needs to be given the location of SeeC's required libraries, currently this is done by providing paths to the install locations of the libraries:
-`cmake -DLLVM_INSTALL=/path/to/llvm+seec-clang/install -DICU_INSTALL=/path/to/icu/install -DWX_INSTALL=/path/to/wx/install /path/to/seec`
+`cmake -DLLVM_INSTALL=/path/to/llvm+seec-clang/install`
+`-DICU_INSTALL=/path/to/icu/install`
+`-DWX_INSTALL=/path/to/wx/install`
+`/path/to/seec`
 
 On Mac OS X, we must build with Clang and libc++, because of the C++11 features used by SeeC. Since XCode 4.4.1, the version of Clang distributed with XCode is capable of compiling SeeC. Make sure the "Command Line Tools" component is installed (in XCode's Preferences -> Downloads), and then setup the build like so:
 
