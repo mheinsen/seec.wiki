@@ -141,13 +141,13 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[malloc](http://en.cppreference.com/w/c/memory/malloc)~~
 * ~~[realloc](http://en.cppreference.com/w/c/memory/realloc)~~
 
-### Program termination. (0/6)
-* [abort](http://en.cppreference.com/w/c/program/abort)
-* [exit](http://en.cppreference.com/w/c/program/exit)
-* [quick_exit](http://en.cppreference.com/w/c/program/quick_exit)
-* [_Exit](http://en.cppreference.com/w/c/program/_Exit)
-* [atexit](http://en.cppreference.com/w/c/program/atexit)
-* [at_quick_exit](http://en.cppreference.com/w/c/program/at_quick_exit)
+### Program termination. (6/6)
+* ~~[abort](http://en.cppreference.com/w/c/program/abort)~~
+* ~~[exit](http://en.cppreference.com/w/c/program/exit)~~
+* ~~[quick_exit](http://en.cppreference.com/w/c/program/quick_exit)~~
+* ~~[_Exit](http://en.cppreference.com/w/c/program/_Exit)~~
+* ~~[atexit](http://en.cppreference.com/w/c/program/atexit)~~
+* ~~[at_quick_exit](http://en.cppreference.com/w/c/program/at_quick_exit)~~
 
 ### Communicating with the environment. (2/2)
 * ~~[system](http://en.cppreference.com/w/c/program/system)~~
