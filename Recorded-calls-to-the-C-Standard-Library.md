@@ -166,7 +166,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[srand](http://en.cppreference.com/w/c/numeric/random/srand)~~ (no recording needed)
 
 ### Algorithms. (0/2)
-* [qsort](http://en.cppreference.com/w/c/algorithm/qsort)
+* ~~[qsort](http://en.cppreference.com/w/c/algorithm/qsort)~~
 * [bsearch](http://en.cppreference.com/w/c/algorithm/bsearch)
 
 
