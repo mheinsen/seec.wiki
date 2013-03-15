@@ -49,7 +49,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [atomic_fetch_and_explicit](http://en.cppreference.com/w/c/atomic/atomic_fetch_and)
 
 
-## stdio.h
+## stdio.h (33/47)
 
 ### File access. (5/7)
 * ~~[fopen](http://en.cppreference.com/w/c/io/fopen)~~
@@ -113,7 +113,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[tmpnam](http://en.cppreference.com/w/c/io/tmpnam)~~
 
 
-## stdlib.h
+## stdlib.h (27/36)
 
 ### Null-terminated byte strings. (11/11)
 * ~~[atof](http://en.cppreference.com/w/c/string/byte/atof)~~
@@ -165,9 +165,9 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[rand](http://en.cppreference.com/w/c/numeric/random/rand)~~ (no recording needed)
 * ~~[srand](http://en.cppreference.com/w/c/numeric/random/srand)~~ (no recording needed)
 
-### Algorithms. (1/2)
+### Algorithms. (2/2)
 * ~~[qsort](http://en.cppreference.com/w/c/algorithm/qsort)~~
-* [bsearch](http://en.cppreference.com/w/c/algorithm/bsearch)
+* ~~[bsearch](http://en.cppreference.com/w/c/algorithm/bsearch)~~
 
 
 ## string.h (22/22)
