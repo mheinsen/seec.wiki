@@ -44,10 +44,11 @@ This should install ICU to `/usr/local`.
 
 ## Building wxWidgets
 
-If you have a wxWidgets source package (available from the [wxWidgets site](http://www.wxwidgets.org/)) that you need to build for use with SeeC, we can disable building shared libraries (because we statically link to wxWidgets). We do this by running configure with the following options:
+If you have a wxWidgets source package (available from the [wxWidgets site](http://www.wxwidgets.org/)) that you need to build for use with SeeC, we can disable building shared libraries (because we statically link to wxWidgets). If you are building SeeC with debugging enabled (this is the default for now), then you must also enable debugging for wxWidgets. We do this by running configure with the following options:
 
 `$ path/to/wxWidgets/configure`
 `--disable-shared`
+`--enable-debug`
 `--prefix=path/to/wxWidgets/install`
 
 For Mac OS X, we also need to specify that we want the build to use Cocoa, and to build using Clang in C++11 mode with libc++. Furthermore, the Cocoa implementation of wxWidgets uses RTTI (regardless of build), so we must build with RTTI enabled. That results in this:
@@ -61,6 +62,7 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 `--with-osx_cocoa`
 `--with-macosx-version-min=10.7`
 `--disable-shared`
+`--enable-debug`
 `--prefix=/path/to/install/wxWidgets`
 
 
