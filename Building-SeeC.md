@@ -60,6 +60,7 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 `/path/to/wxWidgets/configure`
 `--with-osx_cocoa`
 `--with-macosx-version-min=10.7`
+`--disable-shared`
 `--prefix=/path/to/install/wxWidgets`
 
 
