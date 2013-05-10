@@ -49,7 +49,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [atomic_fetch_and_explicit](http://en.cppreference.com/w/c/atomic/atomic_fetch_and)
 
 
-## stdio.h (33/47)
+## stdio.h (34/47)
 
 ### File access. (5/7)
 * ~~[fopen](http://en.cppreference.com/w/c/io/fopen)~~
@@ -77,7 +77,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * ~~[puts](http://en.cppreference.com/w/c/io/puts)~~
 * ~~[ungetc](http://en.cppreference.com/w/c/io/ungetc)~~
 
-### Formatted input/output. (6/14)
+### Formatted input/output. (7/14)
 * ~~[scanf](http://en.cppreference.com/w/c/io/fscanf)~~
 * ~~[fscanf](http://en.cppreference.com/w/c/io/fscanf)~~
 * ~~[sscanf](http://en.cppreference.com/w/c/io/sscanf)~~
