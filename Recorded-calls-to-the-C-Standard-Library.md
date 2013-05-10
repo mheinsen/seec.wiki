@@ -86,7 +86,7 @@ Here's the current status of our recording of calls to the C Standard Library. A
 * [vsscanf](http://en.cppreference.com/w/c/io/vsscanf) : Need va_list inspection.
 * ~~[printf](http://en.cppreference.com/w/c/io/fprintf)~~
 * ~~[fprintf](http://en.cppreference.com/w/c/io/fprintf)~~
-* [sprintf](http://en.cppreference.com/w/c/io/fprintf) : Partial.
+* ~~[sprintf](http://en.cppreference.com/w/c/io/fprintf)~~
 * ~~[snprintf](http://en.cppreference.com/w/c/io/fprintf)~~
 * [vprintf](http://en.cppreference.com/w/c/io/vfprintf) : Need va_list inspection.
 * [vfprintf](http://en.cppreference.com/w/c/io/vfprintf) : Need va_list inspection.
