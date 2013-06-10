@@ -22,7 +22,7 @@ This implies the following dependencies for the package itself:
 * libtiff5 (>= 4.0.2)
 * libnotify-bin (>= 0.7.5)
 * libexpat1 (>= 2.1.0)
-* libgtk2.0-0 (>= 2.24.17)
+* libgtk2.0 (>= 2.24.17)
 * libcairo2 (>= 1.12.14)
 * libgl1-mesa-glx (>= 9.1.1-0)
 * libglu1-mesa (>= 9.0.0-0)
@@ -30,10 +30,10 @@ This implies the following dependencies for the package itself:
 * libfontconfig1 (>= 2.10.2-0)
 * libfreetype6 (>= 2.4.11-0)
 * libgcc1 (>= 1:4.7.3-1)
-* libgdk-pixbuf2.0-0 (>= 2.28.0-0)
+* libgdk-pixbuf2.0 (>= 2.28.0-0)
 * libjpeg8 (>= 8c-2)
-* libpango1.0-0 (>= 1.32.5-0)
-* libpng12-0 (>= 1.2.49-1)
+* libpango1.0 (>= 1.32.5-0)
+* libpng12 (>= 1.2.49-1)
 * libstdc++6 (>= 4.7.3-1)
 
 We use the following configuration:
