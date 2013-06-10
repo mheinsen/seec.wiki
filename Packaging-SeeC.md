@@ -2,7 +2,7 @@ This page contains notes for SeeC's debian packaging.
 
 ### wxWidgets dependencies
 
-We don't want to use any of wxWidgets' builtin libraries when packaging SeeC. We require the following packages for the build:
+We use a rather modern version of wxWidgets, and as such it isn't supported in the Debian package repository, so we include it as part of the SeeC package and statically link it into the final binaries. We don't want to use any of wxWidgets' builtin libraries when packaging SeeC. We require the following packages for the build:
 * libtiff5-dev (>= 4.0.2)
 * libnotify-dev (>= 0.7.5)
 * libexpat1-dev (>= 2.1.0)
