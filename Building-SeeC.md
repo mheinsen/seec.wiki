@@ -91,16 +91,24 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 If you are building on Linux then you distribution may offer prebuilt development packages for Graphviz. Otherwise you will have to build from source.
 
 
+## Getting SeeC
+
+Currently there are no releases of SeeC's source code. We can get the source code by cloning the GitHub repository:
+
+`$` `cd` `buildpath/src`
+`$` `git` `clone` `https://github.com/mheinsen/seec.git` `seec`
+
+
 ## Building SeeC
 
 Now that we have all of SeeC's dependencies, we can build SeeC itself. SeeC uses CMake to create build files. The CMake system needs to be given the path to each of the dependencies. If no path is provided for a dependency then the build script will look in a default location (typically `/usr`).
 
-`$` `cmake` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wx` `-DICU_INSTALL=path/to/icu/install` `-DGV_INSTALL=path/to/graphviz/install` `path/to/seec/src`  
+`$` `cmake` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `-DGV_INSTALL=path/to/graphviz/install` `buildpath/src/seec`  
 `$` `make`  
 `$` `make install`
 
 On Mac OS X, we must build with Clang and libc++, because of the C++11 features used by SeeC. Since XCode 4.4.1, the version of Clang distributed with XCode is capable of compiling SeeC. Make sure the "Command Line Tools" component is installed (in XCode's Preferences -> Downloads), and then setup the build like so:
 
-`$` `cmake` `-DCMAKE_CXX_FLAGS="-std=c++11 -stdlib=libc++"` `-DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++"` `-DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++"` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wx` `-DICU_INSTALL=path/to/icu/install` `-DGV_INSTALL=path/to/graphviz/install` `path/to/seec/src`  
+`$` `cmake` `-DCMAKE_CXX_FLAGS="-std=c++11 -stdlib=libc++"` `-DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++"` `-DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++"` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `-DGV_INSTALL=path/to/graphviz/install` `buildpath/src/seec`  
 `$` `make`  
 `$` `make install`
