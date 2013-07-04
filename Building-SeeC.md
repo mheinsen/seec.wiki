@@ -95,7 +95,7 @@ If you are building on Linux then you distribution may offer prebuilt developmen
 
 Currently there are no releases of SeeC's source code. We can get the source code by cloning the GitHub repository:
 
-`$` `cd` `buildpath/src`
+`$` `cd` `buildpath/src`  
 `$` `git` `clone` `https://github.com/mheinsen/seec.git` `seec`
 
 
