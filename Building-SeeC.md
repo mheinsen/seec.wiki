@@ -10,7 +10,7 @@ SeeC has a number of external dependencies, namely:
 
 ## Getting LLVM with SeeC-Clang
 
-We are currently building with LLVM 3.3. You can directly download the (LLVM source code)[http://llvm.org/releases/3.3/llvm-3.3.src.tar.gz] for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
+We are currently building with LLVM 3.3. You can directly download the [LLVM source code](http://llvm.org/releases/3.3/llvm-3.3.src.tar.gz) for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
 
 `buildpath/src/llvm-3.3.src`
 
@@ -18,7 +18,7 @@ Next we need to get the SeeC-Clang source code and place it in:
 
 `buildpath/src/llvm-3.3.src/tools/clang`
 
-The release for 3.3 is available on GitHub (here)[https://github.com/mheinsen/seec-clang/tree/sc_release_33]. You can download the branch as a ZIP or clone the repository using Git:
+The release for 3.3 is available on GitHub [here](https://github.com/mheinsen/seec-clang/tree/sc_release_33). You can download the branch as a ZIP or clone the repository using Git:
 
 `$` `cd` `buildpath/src/llvm-3.3.src/tools`  
 `$` `git` `clone` `https://github.com/mheinsen/seec-clang.git` `clang`  
