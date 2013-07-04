@@ -20,18 +20,18 @@ Next we need to get the SeeC-Clang source code and place it in:
 
 The release for 3.3 is available on GitHub (here)[https://github.com/mheinsen/seec-clang/tree/sc_release_33]. You can download the branch as a ZIP or clone the repository using Git:
 
-`cd` `buildpath/src/llvm-3.3.src/tools`  
-`git` `clone` `https://github.com/mheinsen/seec-clang.git` `clang`  
-`git` `checkout` `sc_release_33`
+`$` `cd` `buildpath/src/llvm-3.3.src/tools`  
+`$` `git` `clone` `https://github.com/mheinsen/seec-clang.git` `clang`  
+`$` `git` `checkout` `sc_release_33`
 
 
 ## Building LLVM with SeeC-Clang
 
 When building LLVM and SeeC-Clang we must enable C++11. We can also disable some functionality that SeeC doesn't require. We will install to a subdirectory of our build area, because the installation is only needed to build SeeC, and we don't want to interfere with any existing LLVM/Clang installations:
 
-`cd buildpath/build/llvm`
+`$` `cd buildpath/build/llvm`
 
-`buildpath/src/llvm-3.3.src/configure`
+`$` `buildpath/src/llvm-3.3.src/configure`
 `--enable-cxx11`
 `--disable-clang-arcmt`
 `--disable-clang-static-analyzer`
@@ -40,13 +40,13 @@ When building LLVM and SeeC-Clang we must enable C++11. We can also disable some
 `--enable-optimized`
 `--prefix=buildpath/install/llvm`
 
-`make` `-j4` `ONLY_TOOLS="clang"`  
-`make` `install` `ONLY_TOOLS="clang"`
+`$` `make` `-j4` `ONLY_TOOLS="clang"`  
+`$` `make` `install` `ONLY_TOOLS="clang"`
 
 Under Mac OS X we need to compile with Clang (this should be the default) and use libc++ to support C++11:
 
-`CXXFLAGS="-std=c++11 -stdlib=libc++"` `LDFLAGS="-stdlib=libc++"` `make` `-j4` `ONLY_TOOLS="clang"`  
-`make` `install` `ONLY_TOOLS="clang"`
+`$` `CXXFLAGS="-std=c++11 -stdlib=libc++"` `LDFLAGS="-stdlib=libc++"` `make` `-j4` `ONLY_TOOLS="clang"`  
+`$` `make` `install` `ONLY_TOOLS="clang"`
 
 
 ## Building ICU
@@ -55,11 +55,11 @@ If you're building on Linux then your distribution may offer prebuilt ICU develo
 
 If you're building on Mac OS X then you will have to build ICU from source. Get the source from the [ICU site](http://site.icu-project.org/download), extract it to wherever you would like to build ICU, then:
 
-`$ cd icu/source`  
-`$ chmod +x runConfigureICU configure install-sh`  
-`$ ./runConfigureICU MacOSX --enable-static --disable-shared`  
-`$ make`  
-`$ sudo make install`
+`$` `cd icu/source`  
+`$` `chmod +x runConfigureICU configure install-sh`  
+`$` `./runConfigureICU MacOSX --enable-static --disable-shared`  
+`$` `make`  
+`$` `sudo make install`
 
 This should install ICU to `/usr/local`.
 
@@ -68,22 +68,22 @@ This should install ICU to `/usr/local`.
 
 SeeC currently requires a development build of the wxWidgets libraries. This is because we depend on a couple of bugfixes that have occurred since the 2.9.4 release. After the next version of wxWidgets is released we will stabilise on only requiring released versions. We need at least r74239 of wxWidgets trunk, so we can checkout that exact revision:
 
-`cd` `buildpath/src`  
-`svn` `checkout` `http://svn.wxwidgets.org/svn/wx/wxWidgets/trunk@74239` `wxWidgets`
+`$` `cd` `buildpath/src`  
+`$` `svn` `checkout` `http://svn.wxwidgets.org/svn/wx/wxWidgets/trunk@74239` `wxWidgets`
 
 When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). If you are building a Debug build of SeeC, then you must also use a Debug build of wxWidgets. In this guide we are building a Release build, so we use a Release build of wxWidgets.
 
-`cd` `buildpath/build/wxWidgets`  
-`buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets`  
-`make` `-j4`
-`make` `install`
+`$` `cd` `buildpath/build/wxWidgets`  
+`$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets`  
+`$` `make` `-j4`
+`$` `make` `install`
 
 For Mac OS X, we also need to specify that we want the build to use Cocoa, and to build using Clang in C++11 mode with libc++.
 
-`cd` `buildpath/build/wxWidgets`  
-`buildpath/src/wxWidgets/configure` `--with-osx_cocoa` `--with-macosx-version-min=10.7` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CC="clang"` `CXX="clang++"` `CXXFLAGS="-std=c++11 -stdlib=libc++"` `OBJCXXFLAGS="-std=c++11 -stdlib=libc++"` `LDFLAGS="-stdlib=libc++"`  
-`make` `-j4`
-`make` `install`
+`$` `cd` `buildpath/build/wxWidgets`  
+`$` `buildpath/src/wxWidgets/configure` `--with-osx_cocoa` `--with-macosx-version-min=10.7` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CC="clang"` `CXX="clang++"` `CXXFLAGS="-std=c++11 -stdlib=libc++"` `OBJCXXFLAGS="-std=c++11 -stdlib=libc++"` `LDFLAGS="-stdlib=libc++"`  
+`$` `make` `-j4`
+`$` `make` `install`
 
 
 ## Building Graphviz
