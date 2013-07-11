@@ -86,9 +86,9 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 `$` `make` `install`
 
 
-## Building Graphviz
+## Getting Graphviz
 
-If you are building on Linux then you distribution may offer prebuilt development packages for Graphviz. Otherwise you will have to build from source.
+Some components of SeeC require the Graphviz software to be installed to operate correctly (the libraries are no longer required for the build process). If you are using Linux then a Graphviz package may exist in your distribution's repository. Otherwise you can download pre-built binary packages, or the source code, from the [Graphviz website](http://www.graphviz.org/Download..php).
 
 
 ## Getting SeeC
