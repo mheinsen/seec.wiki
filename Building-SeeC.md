@@ -75,14 +75,14 @@ When configuring the build we must enable WebView, and we can disable shared lib
 
 `$` `cd` `buildpath/build/wxWidgets`  
 `$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets`  
-`$` `make` `-j4`
+`$` `make` `-j4`  
 `$` `make` `install`
 
 For Mac OS X, we also need to specify that we want the build to use Cocoa, and to build using Clang in C++11 mode with libc++.
 
 `$` `cd` `buildpath/build/wxWidgets`  
 `$` `buildpath/src/wxWidgets/configure` `--with-osx_cocoa` `--with-macosx-version-min=10.7` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CC="clang"` `CXX="clang++"` `CXXFLAGS="-std=c++11 -stdlib=libc++"` `OBJCXXFLAGS="-std=c++11 -stdlib=libc++"` `LDFLAGS="-stdlib=libc++"`  
-`$` `make` `-j4`
+`$` `make` `-j4`  
 `$` `make` `install`
 
 
