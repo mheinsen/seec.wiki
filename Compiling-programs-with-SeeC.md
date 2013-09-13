@@ -6,6 +6,12 @@ The resulting executable, when run, will automatically check for runtime errors 
 
 [[images/run.png]]
 
-The execution trace can be opened using `seec-trace-view`:
+The execution trace can be opened using SeeC's graphical trace viewer.
 
+If you are using SeeC on Mac OS X then the `.seectrace` folders should appear as bundles, which by default will open in SeeC's trace viewer (when double clicking on them in finder or when using the command line program `open`).
+
+If you are using SeeC on Linux then you can open the trace viewer by looking inside the execution trace and opening the `.spt` file contained therein:  
+[[images/linux-inside-trace.png]]  
+You can also open the trace viewer from the command line:  
 `seec-trace-view p.3152.seectrace`
+
