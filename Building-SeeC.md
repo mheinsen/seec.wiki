@@ -1,10 +1,10 @@
 ## Dependencies
 
 SeeC has a number of external dependencies, namely:
-* [LLVM](http://www.llvm.org/)
-* [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/))
+* [LLVM](http://www.llvm.org/) 3.3
+* [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 3.3
 * [ICU](http://site.icu-project.org/)
-* [wxWidgets](http://www.wxwidgets.org/) As of this writing, we're building SeeC with wxWidgets SVN, but we will stabilise after the next wxWidgets release.
+* [wxWidgets](http://www.wxwidgets.org/) 3.0.0
 * [Graphviz](http://www.graphviz.org/)
 
 
@@ -66,12 +66,7 @@ This should install ICU to `/usr/local`.
 
 ## Building wxWidgets
 
-SeeC currently requires a development build of the wxWidgets libraries. This is because we depend on a couple of bugfixes that have occurred since the 2.9.4 release. After the next version of wxWidgets is released we will stabilise on only requiring released versions. We need at least r74239 of wxWidgets trunk, so we can checkout that exact revision:
-
-`$` `cd` `buildpath/src`  
-`$` `svn` `checkout` `http://svn.wxwidgets.org/svn/wx/wxWidgets/trunk@74239` `wxWidgets`
-
-When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). If you are building a Debug build of SeeC, then you must also use a Debug build of wxWidgets. In this guide we are building a Release build, so we use a Release build of wxWidgets.
+SeeC currently requires version 3.0.0 of the wxWidgets libraries. When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). If you are building a Debug build of SeeC, then you must also use a Debug build of wxWidgets. In this guide we are building a Release build, so we use a Release build of wxWidgets.
 
 `$` `cd` `buildpath/build/wxWidgets`  
 `$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets`  
