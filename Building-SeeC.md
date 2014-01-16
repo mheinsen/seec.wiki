@@ -35,7 +35,6 @@ When building LLVM and SeeC-Clang we must enable C++11. We can also disable some
 `--enable-cxx11`
 `--disable-clang-arcmt`
 `--disable-clang-static-analyzer`
-`--disable-clang-rewriter`
 `--disable-jit`
 `--enable-optimized`
 `--prefix=buildpath/install/llvm`
