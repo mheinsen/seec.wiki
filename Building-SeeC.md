@@ -98,12 +98,12 @@ Currently there are no releases of SeeC's source code. We can get the source cod
 
 Now that we have all of SeeC's dependencies, we can build SeeC itself. SeeC uses CMake to create build files. The CMake system needs to be given the path to each of the dependencies. If no path is provided for a dependency then the build script will look in a default location (typically `/usr`).
 
-`$` `cmake` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `-DGV_INSTALL=path/to/graphviz/install` `buildpath/src/seec`  
+`$` `cmake` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `buildpath/src/seec`  
 `$` `make`  
 `$` `make install`
 
 On Mac OS X, we must build with Clang and libc++, because of the C++11 features used by SeeC. Since XCode 4.4.1, the version of Clang distributed with XCode is capable of compiling SeeC. Make sure the "Command Line Tools" component is installed (in XCode's Preferences -> Downloads), and then setup the build like so:
 
-`$` `cmake` `-DCMAKE_BUILD_TYPE=Release` `-DCMAKE_CXX_FLAGS="-std=c++11 -stdlib=libc++"` `-DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++"` `-DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++"` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `-DGV_INSTALL=path/to/graphviz/install` `buildpath/src/seec`  
+`$` `cmake` `-DCMAKE_BUILD_TYPE=Release` `-DCMAKE_CXX_FLAGS="-std=c++11 -stdlib=libc++"` `-DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++"` `-DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++"` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `buildpath/src/seec`  
 `$` `make`  
 `$` `make install`
