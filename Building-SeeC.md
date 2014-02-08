@@ -65,17 +65,17 @@ This should install ICU to `/usr/local`.
 
 ## Building wxWidgets
 
-SeeC currently requires version 3.0.0 of the wxWidgets libraries. When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). If you are building a Debug build of SeeC, then you must also use a Debug build of wxWidgets. In this guide we are building a Release build, so we use a Release build of wxWidgets.
+SeeC currently requires version 3.0.0 of the wxWidgets libraries. When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). SeeC creates a shared library that statically links in some wxWidgets libraries, so we must compile with `-fPIC`.
 
 `$` `cd` `buildpath/build/wxWidgets`  
-`$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets`  
+`$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CFLAGS="-fPIC"` `CXXFLAGS="-fPIC"`  
 `$` `make` `-j4`  
 `$` `make` `install`
 
 For Mac OS X, we also need to specify that we want the build to use Cocoa, and to build using Clang in C++11 mode with libc++.
 
 `$` `cd` `buildpath/build/wxWidgets`  
-`$` `buildpath/src/wxWidgets/configure` `--with-osx_cocoa` `--with-macosx-version-min=10.7` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CC="clang"` `CXX="clang++"` `CXXFLAGS="-std=c++11 -stdlib=libc++"` `OBJCXXFLAGS="-std=c++11 -stdlib=libc++"` `LDFLAGS="-stdlib=libc++"`  
+`$` `buildpath/src/wxWidgets/configure` `--with-osx_cocoa` `--with-macosx-version-min=10.7` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CC="clang"` `CXX="-fPIC clang++"` `CXXFLAGS="-fPIC -std=c++11 -stdlib=libc++"` `OBJCXXFLAGS="-fPIC -std=c++11 -stdlib=libc++"` `LDFLAGS="-stdlib=libc++"`  
 `$` `make` `-j4`  
 `$` `make` `install`
 
