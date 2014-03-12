@@ -101,6 +101,8 @@ Now that we have all of SeeC's dependencies, we can build SeeC itself. SeeC uses
 `$` `make`  
 `$` `make install`
 
+On Linux systems with Debian-style Multiarch support, there's a kludge that we have to manually specify the triple for SeeC's CMake scripts to correctly find the ICU libraries. We add the property `MULTIARCH` like so: `-DMULTIARCH=x86_64-linux-gnu`.
+
 On Mac OS X, we must build with Clang and libc++, because of the C++11 features used by SeeC. Since XCode 4.4.1, the version of Clang distributed with XCode is capable of compiling SeeC. Make sure the "Command Line Tools" component is installed (in XCode's Preferences -> Downloads), and then setup the build like so:
 
 `$` `cmake` `-DCMAKE_BUILD_TYPE=Release` `-DCMAKE_CXX_FLAGS="-std=c++11 -stdlib=libc++"` `-DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++"` `-DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++"` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `buildpath/src/seec`  
