@@ -65,24 +65,19 @@ This should install ICU to `/usr/local`.
 
 ## Building wxWidgets
 
-SeeC currently requires version 3.0.0 of the wxWidgets libraries. When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). SeeC creates a shared library that statically links in some wxWidgets libraries, so we must compile with `-fPIC`.
+SeeC currently requires version 3.0.0 of the wxWidgets libraries. When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). SeeC creates a shared library that statically links in some wxWidgets libraries, so we must compile with `-fPIC`. SeeC uses the C++ flags from the LLVM/Clang build, so we must ensure that wxWidgets is built with the same visibility settings: currently this means that we need to specify `-fvisibility-inlines-hidden`, but you can check that this matches your build of LLVM/Clang by running `llvm-config --cxxflags`.
 
 `$` `cd` `buildpath/build/wxWidgets`  
-`$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CFLAGS="-fPIC"` `CXXFLAGS="-fPIC"`  
+`$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CFLAGS="-fPIC"` `CXXFLAGS="-fPIC -fvisibility-inlines-hidden"`  
 `$` `make` `-j4`  
 `$` `make` `install`
 
 For Mac OS X, we also need to specify that we want the build to use Cocoa, and to build using Clang in C++11 mode with libc++.
 
 `$` `cd` `buildpath/build/wxWidgets`  
-`$` `buildpath/src/wxWidgets/configure` `--with-osx_cocoa` `--with-macosx-version-min=10.7` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CC="clang"` `CXX="clang++"` `CXXFLAGS="-fPIC -std=c++11 -stdlib=libc++"` `OBJCXXFLAGS="-fPIC -std=c++11 -stdlib=libc++"` `LDFLAGS="-stdlib=libc++"`  
+`$` `buildpath/src/wxWidgets/configure` `--with-osx_cocoa` `--with-macosx-version-min=10.7` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CC="clang"` `CXX="clang++"` `CXXFLAGS="-fPIC -std=c++11 -stdlib=libc++ -fvisibility-inlines-hidden"` `OBJCXXFLAGS="-fPIC -std=c++11 -stdlib=libc++ -fvisibility-inlines-hidden"` `LDFLAGS="-stdlib=libc++"`  
 `$` `make` `-j4`  
 `$` `make` `install`
-
-
-## Getting Graphviz
-
-Some components of SeeC require the Graphviz software to be installed to operate correctly (the libraries are no longer required for the build process). If you are using Linux then a Graphviz package may exist in your distribution's repository. Otherwise you can download pre-built binary packages, or the source code, from the [Graphviz website](http://www.graphviz.org/Download..php).
 
 
 ## Getting SeeC
