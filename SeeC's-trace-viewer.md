@@ -1,1 +1,0 @@
-This is a guide on using SeeC's trace viewer.
