@@ -2,6 +2,7 @@ Welcome to the seec wiki!
 
 ## User guides
 * [Compiling and executing programs with SeeC](Compiling-and-executing-programs).
+* [Viewing execution traces](Viewing-execution-traces).
 
 ## Developer information
 * [How to build SeeC](Building-SeeC).
