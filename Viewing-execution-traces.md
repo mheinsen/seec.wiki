@@ -32,3 +32,4 @@ The explanation text may contain sections underlined in blue. These sections are
 
 ## The FILE streams window
 
+This windows shows data that the program has written to FILE streams, including `stdout` and `stderr`. You can move the mouse cursor over the text to see individual writes (the write that contains the text under the mouse cursor will be surrounded by a magenta rectangle). If you right-click on some text then you will be given the option to rewind to the point at which that text was written. Thus if you observe some output that appears to be faulty, you can quickly rewind the execution trace to the point at which that output was produced.
