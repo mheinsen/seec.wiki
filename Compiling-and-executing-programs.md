@@ -17,5 +17,5 @@ However, two additional things happen when we execute a program compiled by `see
 The error is also stored in the *execution trace*. This is useful for debugging more complicated errors, because the execution trace contains information about everything that occurred during the program's execution (and thus everything that may have contributed to the error). In the image below we can see the execution trace `hello.seec`:  
 ![The execution trace file](images/execute-03.png)
 
-[Viewing execution traces](Viewing-execution-traces.md) provides information about viewing such execution traces.
+[Viewing execution traces](Viewing-execution-traces) provides information about viewing such execution traces.
 
