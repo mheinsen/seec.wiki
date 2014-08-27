@@ -16,6 +16,8 @@ If a runtime error was detected during a program's execution then the process is
 
 ## The source code window
 
+This window shows the source code of your program. Each source code file has its own tab: when the state is moved, the *active* source code file's tab is automatically selected, and the file is scrolled to show the *currently active expression*. The currently active expression is underlined by a yellow line. If the expression produced a value, then it will be shown beneath the expression.
+
 
 ## The explanation window
 
