@@ -18,6 +18,8 @@ If a runtime error was detected during a program's execution then the process is
 
 This window shows the source code of your program. Each source code file has its own tab: when the state is moved, the *active* source code file's tab is automatically selected, and the file is scrolled to show the *currently active expression*. The currently active expression is underlined by a yellow line. If the expression produced a value, then it will be shown beneath the expression.
 
+When you move the mouse cursor over the source code of your program, SeeC will highlight the statement or declaration that most precisely contains the character beneath your mouse cursor. If a statement is highlighted then you can right click the mouse (or control click on OS X) to bring up a *navigation menu* that allows you to rewind to the previous time that this statement was completely executed, or to move forward to the next time that this statement was completely executed.
+
 
 ## The explanation window
 
@@ -27,6 +29,30 @@ The explanation text may contain sections underlined in blue. These sections are
 
 
 ## The graph window
+
+The graph window shows a visualization of the program's memory state.
+
+Every active function call has a node in the graph. The top of the node is a blue rectangle containing the function's name. A dashed blue arrow links a calling function to its called function. A function node contains one row for each variable in the function's scope: the variable's name is in the left cell, and the variable's value is in the right cell. You can right click the mouse (or control click on OS X) on a function node's name to bring up a *navigation menu* for that function call, which allows you to rewind to the function call's entry or move forward until the function call is complete.
+
+Statically allocated variables (with either global scope or function scope) are displayed in their own node, which simply has the variable name on the left and the variable's value on the right. If the variable is declared in a function then the function's name is shown as well, e.g. `function_name :: variable_name`.
+
+Dynamic memory allocations are displayed in their own node. The values contained in these allocations are determined by the type of the pointers that reference the allocation. Memory that is statically allocated by the C standard library is also shown in this manner.
+
+Primitive values, such as integers and floating point numbers, are simply represented by their current value (e.g. as we might expect if we were to print them using `printf`). If a value's memory is uninitialised, then no text will be shown and the value's cell will be grey.
+
+Pointers are represented by an arrow from the pointer's location to the pointee (the memory that the pointer references).
+
+Arrays are represented by a table with indices on the left and the corresponding values on the right. SeeC typically elides elements that are uninitialized or have a zero value, to improve the visibility of large arrays that are only partially used. Arrays of `char`s are typically represented as a "C string": each `char`'s value is shown horizontally, with no indices. You can change the display of a value by right clicking on the value's node and selecting the "Display as..." menu, which will give a list of possible display types. Note that if you force SeeC to completely display very large graphs (e.g. by not eliding large arrays) then the underlying graph generation software, Graphviz, may fail to produce a graph.
+
+Structures are represented by a table with member names on the left and the corresponding values on the right.
+
+You can right click the mouse (or control click on OS X) on any value or allocation to bring up a *navigation menu* that allows you to:
+* Move backward to the point at which the memory was allocated (for statically allocated memory, this will be the beginning of the trace).
+* Move backward to the most recent time that the memory's value was changed.
+* Move forward to the next time that the memory's value was changed.
+* Move forward to the point at which the memory was deallocated (if the memory was never deallocated, this will be the end of the trace).
+
+
 
 
 ## The evaluation tree window
