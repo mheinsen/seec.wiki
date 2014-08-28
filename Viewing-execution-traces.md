@@ -14,12 +14,15 @@ This document describes SeeC's trace viewer, which is used to view *execution tr
 ## <a name="moving-forwards-and-backwards"></a> Moving forwards and backwards
 
 An *execution trace* contains a record of your program's execution. SeeC's trace viewer shows us a single state at any given time, but allows us to move both forwards (simulating the original execution) and backwards ("rewinding"). Basic movement is performed by the backwards and forwards arrows at the top of the trace viewer:
-* Move backward to the beginning of the trace.
-* Move backward to the previously completed statement.
-* Move backward a single step.
-* Move forward a single step.
-* Move forward to the next completed statement.
-* Move forward to the end of the trace.
+
+![The trace viewer window](images/move-01.png)\  
+
+![Move backward to the beginning of the trace](images/backward-arrow-to-block.png) Move backward to the beginning of the trace.  
+![Move backward to the previously completed statement](images/backward-arrow.png) Move backward to the previously completed statement.  
+![Move backward a single step](images/backward-arrow-short.png) Move backward a single step.  
+![Move forward a single step](images/forward-arrow-short.png) Move forward a single step.  
+![Move forward to the next completed statement](images/forward-arrow.png) Move forward to the next completed statement.  
+![Move forward to the end of the trace](images/forward-arrow-to-block.png) Move forward to the end of the trace.  
 
 If a runtime error was detected during a program's execution then the process is terminated, thus the runtime error will be at the end of the trace. We can move forward to the end of the trace, examine the runtime error, and then move backwards to review the events that contributed to the error. The ability to move backwards is sometimes referred to as "reverse debugging".
 
