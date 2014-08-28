@@ -15,7 +15,7 @@ This document describes SeeC's trace viewer, which is used to view *execution tr
 
 An *execution trace* contains a record of your program's execution. SeeC's trace viewer shows us a single state at any given time, but allows us to move both forwards (simulating the original execution) and backwards ("rewinding"). Basic movement is performed by the backwards and forwards arrows at the top of the trace viewer:
 
-![The trace viewer window](images/move-01.png)\  
+![The trace viewer window](images/move-01.png)  
 
 ![Move backward to the beginning of the trace](images/backward-arrow-to-block.png) Move backward to the beginning of the trace.  
 ![Move backward to the previously completed statement](images/backward-arrow.png) Move backward to the previously completed statement.  
