@@ -53,9 +53,24 @@ You can right click the mouse (or control click on OS X) on any value or allocat
 * Move forward to the point at which the memory was deallocated (if the memory was never deallocated, this will be the end of the trace).
 
 
-
-
 ## The evaluation tree window
+
+The evaluation tree shows the evaluation of the current statement. The statement's source code is shown in a single line at the top of the evaluation tree.
+
+Any macros defined in your own code are expanded (macro's defined in system headers are not expanded).
+
+Each part of the expression's evaluation is shown by a *node* in the tree. For example, if we had an expression `3 + 5` there are three parts: the value `3`, the value `5`, and the `+` operator adding the two values together. If a value's text is too large to fit into the node then an ellipsis will be shown.
+
+If you move the mouse cursor over a node then the corresponding source code will be highlighted (both in the evaluation tree window and the source code window). If you hover the mouse cursor then a tooltip will appear with more information:
+* The value produced by the operation.
+* The type of value produced by the operation.
+* An explanation of the operation (as shown in the explanation window).
+* An explanation for any runtime error caused by the operation.
+You an right click (or control click on OS X) on a node to open a *navigation menu* containing the same movement options as if you had opened a *navigation menu* on the corresponding statement in the source code window.
+
+Some nodes refer to a value in memory. These are represented by the text `(lvalue)`. Moving your mouse cursor over these nodes will cause the corresponding value to be highlighted in the graph window. The *navigation menu* for an `(lvalue)` node also contains movement options as if you had opened the *navigation menu* on the corresponding value in the graph window.
+
+If a node's value is a pointer then the node will show descriptive placeholder text rather than the pointer's value. Moving your mouse cursor over these nodes will cause the referenced object to be highlighted in the graph window.
 
 
 ## The FILE streams window
