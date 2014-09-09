@@ -31,7 +31,15 @@ If a runtime error was detected during a program's execution then the process is
 
 This window shows the source code of your program. Each source code file has its own tab: when the state is moved, the *active* source code file's tab is automatically selected, and the file is scrolled to show the *currently active expression*. The currently active expression is underlined by a yellow line. If the expression produced a value, then it will be shown beneath the expression.
 
-When you move the mouse cursor over the source code of your program, SeeC will highlight the statement or declaration that most precisely contains the character beneath your mouse cursor. If a statement is highlighted then you can right click the mouse (or control click on OS X) to bring up a *navigation menu* that allows you to rewind to the previous time that this statement was completely executed, or to move forward to the next time that this statement was completely executed.
+![Value produced by active expression](images/move-01.png)  
+
+When you move the mouse cursor over the source code of your program, SeeC will highlight the statement or declaration that most precisely contains the character beneath your mouse cursor.
+
+![Highlight for statement under cursor](images/source-highlight.png)  
+
+If a statement is highlighted then you can right click the mouse (or control click on OS X) to bring up a *navigation menu* that allows you to rewind to the previous time that this statement was completely executed, or to move forward to the next time that this statement was completely executed.
+
+![Navigation menu for statement](images/source-stmt-navigation.png)  
 
 
 ## <a name="the-explanation-window"></a> The explanation window
