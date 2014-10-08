@@ -109,3 +109,4 @@ On Mac OS X, we must build with Clang and libc++, because of the C++11 features 
 The following preprocessor definitions affect SeeC's build.
 
 * `SEEC_USER_ACTION_RECORDING` Enables SeeC's user action recording feature.
+* `SEEC_SHOW_DEBUG` Show a debug log window in the trace viewer.
