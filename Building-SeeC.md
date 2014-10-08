@@ -103,3 +103,9 @@ On Mac OS X, we must build with Clang and libc++, because of the C++11 features 
 `$` `cmake` `-DCMAKE_BUILD_TYPE=Release` `-DCMAKE_CXX_FLAGS="-std=c++11 -stdlib=libc++"` `-DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++"` `-DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++"` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `buildpath/src/seec`  
 `$` `make`  
 `$` `make install`
+
+### Additional options.
+
+The following preprocessor definitions affect SeeC's build.
+
+* `SEEC_USER_ACTION_RECORDING` Enables SeeC's user action recording feature.
