@@ -1,5 +1,7 @@
 This document describes SeeC's trace viewer, which is used to view *execution trace* files. An execution trace file is produced when executing a program that was compiled with `seec-cc` (for more information see [Compiling and executing programs](Compiling-and-executing-programs)).
 
+Note that the screenshots in this guide were taken on a Linux system, but the use and behaviour of SeeC should be identical on OS X.
+
 
 ## Contents
 
