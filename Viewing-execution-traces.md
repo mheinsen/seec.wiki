@@ -48,7 +48,11 @@ If a statement is highlighted then you can right click the mouse (or control cli
 
 This window shows an explanation of the *currently active expression*. This currently active expression is highlighted in other windows in yellow (e.g. the source code window and the evaluation tree window). Note that the explanation refers only to the part of the expression that is currently active. For example, in the expression `a + (b * c)` if the `+` operator is active then the explanation will only refer to the `+` operator: the `*` operator would not be described. Moving forwards or backwards by single steps will change the active part of the expression, allowing you to view related explanations.
 
+![Explanation window](images/explanation-window.png)  
+
 The explanation text may contain sections underlined in blue. These sections are interactive in some fashion: they might refer to a statement or declaration in the source code, in which case moving the mouse over them will cause the statement or declaration to be highlighted; or they might be a link to a webpage containing more information, in which case clicking on them will attempt to open the webpage in your default browser.
+
+![Highlight for expression referenced by text under cursor](images/explanation-hover-stmt.png)  
 
 
 ## <a name="the-graph-window"></a> The graph window
@@ -80,20 +84,34 @@ You can right click the mouse (or control click on OS X) on any value or allocat
 
 The evaluation tree shows the evaluation of the current statement. The statement's source code is shown in a single line at the top of the evaluation tree.
 
-Any macros defined in your own code are expanded (macro's defined in system headers are not expanded).
+![Evaluation window](images/evaluation-window.png)  
 
-Each part of the expression's evaluation is shown by a *node* in the tree. For example, if we had an expression `3 + 5` there are three parts: the value `3`, the value `5`, and the `+` operator adding the two values together. If a value's text is too large to fit into the node then an ellipsis will be shown.
+Any macros defined in your own code are expanded (macros defined in system headers are not expanded). In the following image we can see that the `SECTORS_PER_SEC` macro has expanded to the highlighted section of the evaluation tree (the node with value `5670.0`, and all nodes directly above it).
 
-If you move the mouse cursor over a node then the corresponding source code will be highlighted (both in the evaluation tree window and the source code window). If you hover the mouse cursor then a tooltip will appear with more information:
+![Macros expanded](images/evaluation-window-expanded-macro.png)  
+
+Each part of the expression's evaluation is shown by a *node* in the tree. For example, if we had an expression `3 + 5` there are three parts: the value `3`, the value `5`, and the `+` operator adding the two values together. If a value's text is too large to fit into the node then an ellipsis will be shown. In the following image we can see that a division expression's node is highlighted; the nodes directly above it represent the operands to the division operator.
+
+![Node highlighted with tooltip](images/evaluation-window-tooltip.png)  
+
+If you move the mouse cursor over a node then the corresponding source code will be highlighted (both in the evaluation tree window and the source code window). If you hover the mouse cursor then a tooltip will appear with more information (as we can see in the above image):
+
 * The value produced by the operation.
 * The type of value produced by the operation.
-* An explanation of the operation (as shown in the explanation window).
-* An explanation for any runtime error caused by the operation.
-You an right click (or control click on OS X) on a node to open a *navigation menu* containing the same movement options as if you had opened a *navigation menu* on the corresponding statement in the source code window.
+* An explanation of the operation.
+* An explanation for any runtime error caused by the operation (in this case there are none).
+
+You can right click (or control click on OS X) on a node to open a *navigation menu* containing the same movement options as if you had opened a *navigation menu* on the corresponding statement in the source code window.
+
+![Navigation menu](images/evaluation-window-stmt-navigation.png)  
 
 Some nodes refer to a value in memory. These are represented by the text `(lvalue)`. Moving your mouse cursor over these nodes will cause the corresponding value to be highlighted in the graph window. The *navigation menu* for an `(lvalue)` node also contains movement options as if you had opened the *navigation menu* on the corresponding value in the graph window.
 
+![Value in memory highlighted in graph window](images/evaluation-window-lvalue-highlight.png)  
+
 If a node's value is a pointer then the node will show descriptive placeholder text rather than the pointer's value. Moving your mouse cursor over these nodes will cause the referenced object to be highlighted in the graph window.
+
+![Pointee value highlighted in graph window](images/evaluation-window-pointer-highlight.png)  
 
 
 ## <a name="the-file-streams-window"></a> The FILE streams window
