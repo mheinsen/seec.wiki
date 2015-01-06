@@ -1,8 +1,8 @@
 ## Dependencies
 
 SeeC has a number of external dependencies, namely:
-* [LLVM](http://www.llvm.org/) 3.4
-* [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 3.4
+* [LLVM](http://www.llvm.org/) 3.5
+* [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 3.5
 * [ICU](http://site.icu-project.org/)
 * [wxWidgets](http://www.wxwidgets.org/) 3.0.0
 * [Graphviz](http://www.graphviz.org/)
@@ -10,19 +10,19 @@ SeeC has a number of external dependencies, namely:
 
 ## Getting LLVM with SeeC-Clang
 
-We are currently building with LLVM 3.4. You can directly download the [LLVM source code](http://llvm.org/releases/3.4/llvm-3.4.src.tar.gz) for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
+We are currently building with LLVM 3.5. You can directly download the [LLVM source code](http://llvm.org/releases/3.5.0/llvm-3.5.0.src.tar.xz) for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
 
-`buildpath/src/llvm-3.4.src`
+`buildpath/src/llvm-3.5.src`
 
 Next we need to get the SeeC-Clang source code and place it in:
 
-`buildpath/src/llvm-3.4.src/tools/clang`
+`buildpath/src/llvm-3.5.src/tools/clang`
 
-The release for 3.4 is available on GitHub [here](https://github.com/mheinsen/seec-clang/tree/sc_release_34). You can download the branch as a ZIP or clone the repository using Git:
+The release for 3.5 is available on GitHub [here](https://github.com/mheinsen/seec-clang/tree/sc_release_35). You can download the branch as a ZIP or clone the repository using Git:
 
-`$` `cd` `buildpath/src/llvm-3.4.src/tools`  
+`$` `cd` `buildpath/src/llvm-3.5.src/tools`  
 `$` `git` `clone` `https://github.com/mheinsen/seec-clang.git` `clang`  
-`$` `git` `checkout` `sc_release_34`
+`$` `git` `checkout` `sc_release_35`
 
 
 ## Building LLVM with SeeC-Clang
@@ -31,7 +31,7 @@ When building LLVM and SeeC-Clang we must enable C++11. We can also disable some
 
 `$` `cd buildpath/build/llvm`
 
-`$` `buildpath/src/llvm-3.4.src/configure`
+`$` `buildpath/src/llvm-3.5.src/configure`
 `--enable-cxx11`
 `--disable-clang-arcmt`
 `--disable-clang-static-analyzer`
@@ -39,13 +39,8 @@ When building LLVM and SeeC-Clang we must enable C++11. We can also disable some
 `--enable-optimized`
 `--prefix=buildpath/install/llvm`
 
-`$` `make` `-j4` `ONLY_TOOLS="clang"`  
-`$` `make` `install` `ONLY_TOOLS="clang"`
-
-Under Mac OS X we need to compile with Clang (this should be the default) and use libc++ to support C++11:
-
-`$` `CXXFLAGS="-std=c++11 -stdlib=libc++"` `LDFLAGS="-stdlib=libc++"` `make` `-j4` `ONLY_TOOLS="clang"`  
-`$` `make` `install` `ONLY_TOOLS="clang"`
+`$` `make` `-j4`  
+`$` `make` `install`
 
 
 ## Building ICU
@@ -98,7 +93,7 @@ Now that we have all of SeeC's dependencies, we can build SeeC itself. SeeC uses
 
 On Linux systems with Debian-style Multiarch support, there's a kludge that we have to manually specify the triple for SeeC's CMake scripts to correctly find the ICU libraries. We add the property `MULTIARCH` like so: `-DMULTIARCH=x86_64-linux-gnu`.
 
-On Mac OS X, we must build with Clang and libc++, because of the C++11 features used by SeeC. Since XCode 4.4.1, the version of Clang distributed with XCode is capable of compiling SeeC. Make sure the "Command Line Tools" component is installed (in XCode's Preferences -> Downloads), and then setup the build like so:
+On Mac OS X, we must build with Clang and libc++. Make sure the "Command Line Tools" component of XCode is installed (in XCode's Preferences -> Downloads), and then setup the build like so:
 
 `$` `cmake` `-DCMAKE_BUILD_TYPE=Release` `-DCMAKE_CXX_FLAGS="-std=c++11 -stdlib=libc++"` `-DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++"` `-DCMAKE_SHARED_LINKER_FLAGS="-stdlib=libc++"` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `buildpath/src/seec`  
 `$` `make`  
