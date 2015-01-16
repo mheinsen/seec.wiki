@@ -22,6 +22,7 @@ The release for 3.5 is available on GitHub [here](https://github.com/mheinsen/se
 
 `$` `cd` `buildpath/src/llvm-3.5.src/tools`  
 `$` `git` `clone` `https://github.com/mheinsen/seec-clang.git` `clang`  
+`$` `cd` `clang`  
 `$` `git` `checkout` `sc_release_35`
 
 
@@ -29,13 +30,12 @@ The release for 3.5 is available on GitHub [here](https://github.com/mheinsen/se
 
 When building LLVM and SeeC-Clang we must enable C++11. We can also disable some functionality that SeeC doesn't require. We will install to a subdirectory of our build area, because the installation is only needed to build SeeC, and we don't want to interfere with any existing LLVM/Clang installations:
 
-`$` `cd buildpath/build/llvm`
-
+`$` `mkdir` `-p` `buildpath/build/llvm`  
+`$` `cd` `buildpath/build/llvm`  
 `$` `buildpath/src/llvm-3.5.src/configure`
 `--enable-cxx11`
 `--enable-optimized`
-`--prefix=buildpath/install/llvm`
-
+`--prefix=buildpath/install/llvm`  
 `$` `make` `-j4`  
 `$` `make` `install`
 
@@ -59,6 +59,7 @@ This should install ICU to `/usr/local`.
 
 SeeC currently requires version 3.0.0 of the wxWidgets libraries. When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). SeeC creates a shared library that statically links in some wxWidgets libraries, so we must compile with `-fPIC`. SeeC uses the C++ flags from the LLVM/Clang build, so we must ensure that wxWidgets is built with the same visibility settings: currently this means that we need to specify `-fvisibility-inlines-hidden`, but you can check that this matches your build of LLVM/Clang by running `llvm-config --cxxflags`.
 
+`$` `mkdir` `-p` `buildpath/build/wxWidgets`  
 `$` `cd` `buildpath/build/wxWidgets`  
 `$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CFLAGS="-fPIC"` `CXXFLAGS="-fPIC -fvisibility-inlines-hidden"`  
 `$` `make` `-j4`  
@@ -66,6 +67,7 @@ SeeC currently requires version 3.0.0 of the wxWidgets libraries. When configuri
 
 For Mac OS X, we also need to specify that we want the build to use Cocoa, and to build using Clang in C++11 mode with libc++.
 
+`$` `mkdir` `-p` `buildpath/build/wxWidgets`  
 `$` `cd` `buildpath/build/wxWidgets`  
 `$` `buildpath/src/wxWidgets/configure` `--with-osx_cocoa` `--with-macosx-version-min=10.7` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CC="clang"` `CXX="clang++"` `CXXFLAGS="-fPIC -std=c++11 -stdlib=libc++ -fvisibility-inlines-hidden"` `OBJCXXFLAGS="-fPIC -std=c++11 -stdlib=libc++ -fvisibility-inlines-hidden"` `LDFLAGS="-stdlib=libc++"`  
 `$` `make` `-j4`  
@@ -84,6 +86,8 @@ Currently there are no releases of SeeC's source code. We can get the source cod
 
 Now that we have all of SeeC's dependencies, we can build SeeC itself. SeeC uses CMake to create build files. The CMake system needs to be given the path to each of the dependencies. If no path is provided for a dependency then the build script will look in a default location (typically `/usr`).
 
+`$` `mkdir` `-p` `buildpath/build/seec`  
+`$` `cd` `buildpath/build/seec`  
 `$` `cmake` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `buildpath/src/seec`  
 `$` `make`  
 `$` `make install`
